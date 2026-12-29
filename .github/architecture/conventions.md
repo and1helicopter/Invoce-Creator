@@ -154,7 +154,13 @@ stays the key for grouping, file names and the Zenmoney id.
 ## Copies
 
 `Backup.Run` copies new and changed files one way and never deletes in the target. A target inside a document folder, or around it, is
-rejected on saving the settings. Google Drive is used through the folder of Google Drive for desktop, not through its API.
+rejected on saving the settings. Windows uses Google Drive through the folder of Google Drive for desktop; its own API calls go to the app folder only.
+
+## Phone
+
+`DriveSync` keeps a manifest of the last sync and never deletes in Drive. `Shared.Sync` (Windows) takes the side that changed
+alone and asks when both did; `Shared.KeepZen` (phone) replaces only the Zenmoney part of `shared.json`. The phone syncs
+and checks the mail again before creating documents or sending, and never retries a send.
 
 ## Window language
 

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>31</SupportedOSPlatformVersion>
+    <!-- «InvoiceCreator.Android» перекрыл бы пространство имён Android. -->
+    <RootNamespace>InvoiceCreator.Mobile</RootNamespace>
+    <ApplicationId>app.invoicecreator</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <!-- Android сравнивает целое число: 0.1.0.0 → 10000, части после первой не больше 99. -->
+    <ApplicationVersion>$([MSBuild]::Add($([MSBuild]::Add($([MSBuild]::Multiply($([System.Version]::Parse('$(Version)').Major), 1000000)), $([MSBuild]::Multiply($([System.Version]::Parse('$(Version)').Minor), 10000)))), $([MSBuild]::Add($([MSBuild]::Multiply($([System.Version]::Parse('$(Version)').Build), 100)), $([System.Version]::Parse('$(Version)').Revision)))))</ApplicationVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- APK ставится с телефона, без adb. -->
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Xamarin.GooglePlayServices.Auth" Version="122.0.0.1" />
+    <ProjectReference Include="..\InvoiceCreator.Core\InvoiceCreator.Core.csproj" />
+  </ItemGroup>
+
+  <Target Name="NameApk" AfterTargets="Build">
+    <Copy SourceFiles="$(OutDir)$(ApplicationId)-Signed.apk" DestinationFiles="$(OutDir)InvoiceCreator-$(Version).apk" />
+  </Target>
+
+</Project>

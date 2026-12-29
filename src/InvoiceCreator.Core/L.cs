@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Resources;
-using System.Windows.Markup;
 
 namespace InvoiceCreator;
 
@@ -42,10 +41,4 @@ public static class L
         var name = (culture.IsNeutralCulture ? culture : culture.Parent).NativeName;
         return char.ToUpper(name[0], culture) + name[1..];
     }
-}
-
-/// <summary>Текст в разметке: {local:T 'Русский текст'}.</summary>
-public class TExtension(string text) : MarkupExtension
-{
-    public override object ProvideValue(IServiceProvider serviceProvider) => L.T(text);
 }

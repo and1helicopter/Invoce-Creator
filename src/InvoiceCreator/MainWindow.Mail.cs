@@ -72,10 +72,10 @@ public partial class MainWindow
                 try
                 {
                     if (!Box(group.Key).IsConnected) throw new UserException(L.F($"{group.Key} не подключён, откройте настройки."));
-                    var (fresh, rest) = await Sync(group.Key, group.ToList());
+                    var (fresh, rest) = await Mail.Sync(Box(group.Key), group.ToList(), Roots, settings, downloaded);
                     found.AddRange(fresh);
                     others.AddRange(rest);
-                    try { foreach (var client in group.Where(c => c.MailLabel != "")) await MoveLetters(client); }
+                    try { foreach (var client in group.Where(c => c.MailLabel != "")) await Mail.MoveLetters(Box(client.Mailbox), client); }
                     catch (Exception e) { unmoved.Add(e.Message); }
                 }
                 catch (Exception e) { errors.Add(e.Message); }
@@ -89,55 +89,7 @@ public partial class MainWindow
         checking = false;
         await UpdateAccounts();
         await CopyDocuments();
-    }
-
-    async Task MoveLetters(Client client)
-    {
-        var box = Box(client.Mailbox);
-        var ids = (await box.Find($"{Mail.Query([client])} -label:{Mail.LabelKey(client.MailLabel)}")).Select(h => h.Id).ToList();
-        if (ids.Count > 0) await box.Move(ids, client.MailLabel);
-    }
-
-    async Task<(List<NewLetter> New, List<Letter> Others)> Sync(string address, List<Client> clients)
-    {
-        var box = Box(address);
-        var heads = await box.Find(Mail.Query(clients));
-        var roots = Roots;
-        var known = await Task.Run(() => Archive.Scan(roots).Select(i => i.Folder).Distinct().Select(Archive.Known).ToList());
-        var stored = known.SelectMany(k => k.MessageIds).Concat(roots.Distinct().SelectMany(r => Archive.MessageIds(Accounts.Folder(r)))).ToHashSet();
-        List<MailMessage> messages = [];
-        // Порциями: письма с документами весят по несколько мегабайт.
-        foreach (var part in heads.Where(h => !stored.Contains(h.MessageId)).Chunk(5))
-            messages.AddRange(await Task.WhenAll(part.Select(async h =>
-                downloaded.TryGetValue(address + h.Id, out var m) ? m : downloaded[address + h.Id] = await box.Read(h.Id))));
-
-        var profiles = settings;
-        return await Task.Run(() =>
-        {
-            List<NewLetter> found = [];
-            List<Letter> others = [];
-            List<MailMessage> rest = [];
-            LetterKind Kind(MailMessage m) => m.Mine ? LetterKind.Sent : clients.Any(c => Mail.IsFrom(m.Mime, c.StatementFrom)) ? LetterKind.Statement : LetterKind.Bank;
-            bool Save(MailMessage m, List<KnownInflow> owners)
-            {
-                // Без Message-ID письмо не узнать при следующей проверке, и оно сохранялось бы снова и снова.
-                foreach (var owner in m.Id == "" ? [] : owners)
-                {
-                    Archive.SaveLetter(owner.Folder, m, Kind(m));
-                    owner.Add(m);
-                }
-                return owners.Count > 0;
-            }
-            foreach (var m in messages.OrderBy(m => m.Mime.Date))
-                if (Save(m, Mail.Owners(m, known))) { }
-                else if (Kind(m) == LetterKind.Bank && m.Files.Select(f => (File: f, Notice: f.Notice(allowFilled: false))).FirstOrDefault(f => f.Notice != null) is { Notice: { } notice } letter)
-                    found.Add(new(m, letter.File, notice, profiles.FindClient(notice.Payer)?.Name ?? ""));
-                else if (Kind(m) != LetterKind.Statement || !Accounts.Save(clients.First(c => Mail.IsFrom(m.Mime, c.StatementFrom)).OutputRoot, m)) rest.Add(m);
-            // Каждое найденное письмо может указать на соседние, поэтому проход повторяется, пока находятся новые.
-            while (rest.RemoveAll(m => m.Files.All(f => f.Notice(allowFilled: true) == null) && Save(m, Mail.Linked(m, known))) > 0) { }
-            others.AddRange(rest.Select(m => new Letter(Kind(m), m.Mime.Date.LocalDateTime, m) { CanAttach = m.Id != "" }));
-            return (found, others);
-        });
+        await SharePhone(ask: false);
     }
 
     async Task CopyDocuments()
@@ -186,21 +138,12 @@ public partial class MainWindow
             var copy = message.Cc.Count > 0 ? L.F($"\nКопия: {message.Cc}") : "";
             var files = reply.Files.Count > 0 ? string.Join("\n", reply.Files.Select(f => f.Name)) : L.T("нет");
             if (!confirm(L.F($"Отправить письмо?\n\nКому: {message.To}{copy}\nТема: {message.Subject}\n\nВложения:\n{files}"))) return;
-            var thread = reply.AnswerTo?.MessageId is { } last ? (await box.Find("rfc822msgid:" + last)).FirstOrDefault()?.ThreadId : null;
-            var id = await box.Send(thread, message);
+            var id = await Mail.Send(box, reply, message);
             sent = true;
             drafts.Remove(folder);
             prepared.Remove(folder);
             justSent[folder] = d.Sent.Count;
-            try
-            {
-                // Копия читается обратно из Gmail: там письмо уже с окончательным номером.
-                var letter = await box.Read(id);
-                await Task.Run(() => Archive.SaveLetter(folder, letter, LetterKind.Sent));
-                saved = true;
-                if (client.MailLabel != "") await box.Move([id], client.MailLabel);
-            }
-            catch (Exception) { }
+            saved = await Mail.Keep(box, id, client, folder);
         });
         if (!sent) return;
         ShowHome(folder);

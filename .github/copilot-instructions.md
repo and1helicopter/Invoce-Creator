@@ -7,21 +7,33 @@ WPF app (.NET 10) that fills the bank's inflow form, creates the invoice and arc
 
 ```
 InvoiceCreator.slnx
-src/InvoiceCreator/            WPF app, net10.0-windows10.0.19041.0, one project
-  App.xaml.cs                  loads Settings, opens MainWindow
-  MainWindow.xaml(.cs)         all views, styles and theme colours; code-behind, no MVVM
+src/InvoiceCreator.Core/       logic shared by both apps, net10.0, no UI
   BankNotice.cs                reads the bank PDF (PdfPig) into BankNotice; UserException
   Documents.cs                 InvoiceData, validation, PDF filling (PDFsharp), file and folder names, e-mail text
   Archive.cs                   scans folders into Inflow, stores letters, derives the state, builds the tree
-  Settings.cs                  Client (profile) and Settings, JSON load/save, migration
-  Signatures.cs                signature library: list, import of a scan (removes paper, crops)
+  Settings.cs                  Bank, Client (profile) and Settings, JSON load/save, migration
   Mail.cs                      mail records, IMailbox, Gmail query, matching letters to inflows, building the reply (MimeKit)
+  Statement.cs                 reads bank statements (EUR and RSD layouts, personal transaction list), accounts and movements from the files on disk
+  Zenmoney.cs                  accounts and movements: CSV for zenmoney.ru import, zenmoney.json for a future plugin
+  ZenmoneyApi.cs               direct sync with api.zenmoney.ru/v8/diff: account matching, what to send
   Backup.cs                    one-way copies of the document folders to other places
-  L.cs                         window language: list of languages, translation, markup extension local:T
+  Online.cs                    NBS exchange rate and letter translation, the only web calls besides Gmail
+  DriveSync.cs                 one-way mirror of the Drive folder InvoiceCreator (phone); deletes only after a full download
+  L.cs                         window language: list of languages, translation
   Languages/*.resx             one file per language, the key is the Russian text
+src/InvoiceCreator/            WPF app, net10.0-windows10.0.19041.0
+  App.xaml.cs                  loads Settings, opens MainWindow
+  MainWindow.xaml(.cs)         all views, styles and theme colours; code-behind, no MVVM
+  Signatures.cs                signature library: list, import of a scan (removes paper, crops)
+  BalanceChart.cs              balance by day as a drawn element, shows day and sum under the mouse
+  ZenmoneyView.xaml(.cs)       the Zenmoney tab inside Accounts: account matching, send; CSV fallback. The token is set in settings
   PdfPages.cs                  PDF pages as images through Windows.Data.Pdf
   GmailBox.cs                  IMailbox over the Gmail API, encrypted key store
   MainWindow.Mail.cs           mail check, drafts, sending, mail settings
+  TExtension.cs                XAML markup extension local:T
+src/InvoiceCreator.Android/    phone app, net10.0-android, native views built in code; read-only so far (plan in `.github/plans/`)
+  MainActivity.cs              Google sign-in, sync, navigation
+  Screens.cs, Ui.cs            screens and their building blocks, from `design/concepts/4-zenmoney.html`
 tests/InvoiceCreator.Tests/    xUnit: DocumentsTests and MailTests (logic), WindowTests (whole UI flow, screenshots), LanguageTests
 design/                        BRIEF.md, concepts/ (chosen: 1-flow), make_icon.py -> app.ico; work/ is Codex scratch
 publish/                       release exe
@@ -41,7 +53,11 @@ publish/                       release exe
 | Refilling an archived inflow | `MainWindow.Refill`, `MainWindow.TargetFolder` |
 | Profile fields, settings migration | `Settings.cs` |
 | Signature list and import | `Signatures.cs` |
-| Gmail sign-in, search, sending | `GmailBox.cs` |
+| Gmail sign-in | `GmailBox.cs`, phone `Cloud.cs` |
+| Gmail search, reading, sending | `GmailBase.cs`, `Mail.Sync`, `Mail.Send`, `Mail.Keep` |
+| Document sync with the phone | `DriveSync.cs`, `Drive.cs` |
+| Settings shared with the phone | `Shared.cs`, `MainWindow.SharePhone` |
+| Phone screens, creating and sending | `Screens.cs`, `Create.cs`, `Zen.cs` in `InvoiceCreator.Android` |
 | Which inflow a letter belongs to | `Mail.Owners`, `Archive.Known` |
 | Saving letters, state of an inflow | `Archive.SaveLetter`, `Archive.State` |
 | Mail check | `MainWindow.CheckMail`, `MainWindow.Sync` |
@@ -49,7 +65,7 @@ publish/                       release exe
 | PDF preview | `MainWindow.Preview`, `PdfPages.cs` |
 | Copies | `Backup.cs` |
 | Theme colours | `MainWindow.Colors` |
-| Warnings on the review page | `MainWindow.ShowWarnings` |
+| Warnings on the review page | `Documents.Warnings` |
 
 ### Views
 

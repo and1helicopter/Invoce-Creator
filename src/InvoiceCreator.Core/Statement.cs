@@ -7,6 +7,8 @@ using UglyToad.PdfPig.Content;
 
 namespace InvoiceCreator;
 
+public record BalancePoint(DateOnly Day, decimal Balance);
+
 /// <summary>Движение по счёту. Сумма со знаком: приход больше нуля, расход меньше.</summary>
 public record Operation(string Id, DateOnly Date, decimal Amount, string Counterparty, string Purpose, string Reference)
 {

@@ -44,8 +44,10 @@ in Gmail, fills it, creates the matching invoice, sends both with the contract t
 ```powershell
 dotnet test tests/InvoiceCreator.Tests            # needs the owner's real sample PDFs, see below
 dotnet publish src/InvoiceCreator -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:DebugType=none -o publish
+dotnet build src/InvoiceCreator.Android            # APK: bin/Debug/net10.0-android/InvoiceCreator-<version>.apk
 ```
 
+- Version `major.minor.build.revision` is in `Directory.Build.props` for both apps; raise the last digit for every build the owner gets, higher ones only when the owner says.
 - Output: `publish/InvoiceCreator.exe`, one file, needs the .NET 10 Desktop Runtime. Close the running app first.
 - `dotnet publish` has no `--no-incremental` switch. `dotnet clean -r win-x64` fails unless a restore for that RID ran last.
 - Tests read the bank forms in `<Desktop>/job/srb/invoice/2026-11` and `2026-12` (`*empty.pdf`), the template and
@@ -56,27 +58,39 @@ dotnet publish src/InvoiceCreator -c Release -r win-x64 --self-contained false -
 
 ```
 InvoiceCreator.slnx
-src/InvoiceCreator/            WPF app, net10.0-windows10.0.19041.0, one project
-  App.xaml.cs                  loads Settings, opens MainWindow
-  MainWindow.xaml(.cs)         all views, styles and theme colours; code-behind, no MVVM
+src/InvoiceCreator.Core/       logic shared by both apps, net10.0, no UI
   BankNotice.cs                reads the bank PDF (PdfPig) into BankNotice; UserException
   Documents.cs                 InvoiceData, validation, PDF filling (PDFsharp), file and folder names, e-mail text
   Archive.cs                   scans folders into Inflow, stores letters, derives the state, builds the tree
   Settings.cs                  Bank, Client (profile) and Settings, JSON load/save, migration
-  Signatures.cs                signature library: list, import of a scan (removes paper, crops)
   Mail.cs                      mail records, IMailbox, Gmail query, matching letters to inflows, building the reply (MimeKit)
   Statement.cs                 reads bank statements (EUR and RSD layouts, personal transaction list), accounts and movements from the files on disk
-  BalanceChart.cs              balance by day as a drawn element, shows day and sum under the mouse
   Zenmoney.cs                  accounts and movements: CSV for zenmoney.ru import, zenmoney.json for a future plugin
   ZenmoneyApi.cs               direct sync with api.zenmoney.ru/v8/diff: account matching, what to send
-  ZenmoneyView.xaml(.cs)       the Zenmoney tab inside Accounts: account matching, send; CSV fallback. The token is set in settings
   Backup.cs                    one-way copies of the document folders to other places
   Online.cs                    NBS exchange rate and letter translation, the only web calls besides Gmail
-  L.cs                         window language: list of languages, translation, markup extension local:T
+  Drive.cs                     the few Google Drive calls used: list, download, create, upload
+  DriveSync.cs                 two-way sync of the Drive folder InvoiceCreator (phone); conflicts wait for the owner
+  Shared.cs                    settings, Zenmoney state and signatures in the hidden Drive app folder
+  GmailBase.cs                 IMailbox over the Gmail API; each app supplies the sign-in
+  L.cs                         window language: list of languages, translation
   Languages/*.resx             one file per language, the key is the Russian text
+src/InvoiceCreator/            WPF app, net10.0-windows10.0.19041.0
+  App.xaml.cs                  loads Settings, opens MainWindow
+  MainWindow.xaml(.cs)         all views, styles and theme colours; code-behind, no MVVM
+  Signatures.cs                signature library: list, import of a scan (removes paper, crops)
+  BalanceChart.cs              balance by day as a drawn element, shows day and sum under the mouse
+  ZenmoneyView.xaml(.cs)       the Zenmoney tab inside Accounts: account matching, send; CSV fallback. The token is set in settings
   PdfPages.cs                  PDF pages as images through Windows.Data.Pdf
-  GmailBox.cs                  IMailbox over the Gmail API, encrypted key store
+  GmailBox.cs                  desktop Gmail sign-in, encrypted key store
   MainWindow.Mail.cs           mail check, drafts, sending, mail settings
+  MainWindow.Cloud.cs          sharing the settings with the phone
+  TExtension.cs                XAML markup extension local:T
+src/InvoiceCreator.Android/    phone app, net10.0-android, native views built in code (plan in `.github/plans/`)
+  MainActivity.cs              Google sign-in, sync, navigation
+  Create.cs, Zen.cs            review and creation of documents, sending to the bank, Zenmoney
+  Cloud.cs                     phone Gmail sign-in, font resolver
+  Screens.cs, Ui.cs            screens and their building blocks, from `design/concepts/4-zenmoney.html`
 tests/InvoiceCreator.Tests/    xUnit: DocumentsTests, MailTests, StatementTests and OnlineTests (logic), WindowTests (whole UI flow, screenshots), LanguageTests
 design/                        BRIEF.md, concepts/ (chosen: 1-flow), make_icon.py -> app.ico; work/ is Codex scratch
 publish/                       release exe
@@ -90,7 +104,7 @@ or `UploadView` when there is nothing to show.
 
 ### Dependencies
 
-No DI container: `App` passes `Settings` to `MainWindow`; `Documents` and `Archive` are static.
+XAML reaches Core types through the `core:` namespace. No DI container: `App` passes `Settings` to `MainWindow`; `Documents` and `Archive` are static.
 Packages: PdfPig 0.1.16 (reading), PDFsharp 6.2.4 (writing), Google.Apis.Gmail.v1 and MimeKit (mail).
 
 ### Data flow
@@ -112,6 +126,9 @@ Packages: PdfPig 0.1.16 (reading), PDFsharp 6.2.4 (writing), Google.Apis.Gmail.v
 - Settings: `%APPDATA%/InvoiceCreator/settings.json`; a corrupt file is copied to `.bak` and defaults are used.
 - Signatures: `%APPDATA%/InvoiceCreator/signatures/*.png`; each profile stores one path for the bank form and one for the invoice.
 - Zenmoney: `%APPDATA%/InvoiceCreator/zenmoney.bin` (DPAPI): token, account matching, ids already sent.
+- Phone settings: `shared.json` and `signature-*` in the Drive `appDataFolder`; document paths relative to the folder
+  `InvoiceCreator`. Windows: `drive/` (DPAPI token) and `shared.last`. The phone keeps them in memory, signatures and a
+  mirror of the documents in its private files, and rewrites only the Zenmoney part.
 - Gmail keys: `%APPDATA%/InvoiceCreator/gmail/client.bin` and `gmail/<address>/user.bin`, encrypted with DPAPI for the current Windows user.
 - Personal account: `Bank.PersonalFolder`, default `<first client OutputRoot>/Personal account/`. The list has no balances:
   the balance is counted from zero and overlapping periods are merged (`BankAccount.FromLists`).

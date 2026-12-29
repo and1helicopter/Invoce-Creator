@@ -1,5 +1,7 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/InvoiceCreator.Android/InvoiceCreator.Android.csproj" />
+    <Project Path="src/InvoiceCreator.Core/InvoiceCreator.Core.csproj" />
     <Project Path="src/InvoiceCreator/InvoiceCreator.csproj" />
   </Folder>
   <Folder Name="/tests/">

@@ -46,20 +46,22 @@ public record InflowDetails(Inflow Inflow, string Summary, string Amount, List<D
 {
     public List<Letter> Sent => Letters.Where(l => l.Kind == LetterKind.Sent).ToList();
     public Reply? Reply { get; init; }
+    public BankNotice? Notice { get; init; }
     public string StateText => L.T(Inflow.State);
 
     public static InflowDetails Load(Inflow inflow)
     {
         var files = inflow.Documents();
         var (parts, amount) = (new List<string> { inflow.Company }, "");
-        if (files.Select(TryReadNotice).FirstOrDefault(n => n != null && n.InvoiceNumber == inflow.Number) is { } notice)
+        var notice = files.Select(TryReadNotice).FirstOrDefault(n => n != null && n.InvoiceNumber == inflow.Number);
+        if (notice != null)
         {
             amount = notice.AmountText;
             parts.Add(L.F($"письмо банка от {notice.NoticeDate:dd.MM.yyyy}"));
         }
         var letters = Archive.Letters(inflow.Folder).Select(Archive.ReadLetter).OfType<Letter>().OrderBy(l => l.Date).ToList();
         var documents = files.ToLookup(Archive.IsIncoming, f => new DocumentFile(f));
-        return new(inflow, string.Join("   /   ", parts.Where(p => p != "")), amount, [.. documents[true]], [.. documents[false]], letters);
+        return new(inflow, string.Join("   /   ", parts.Where(p => p != "")), amount, [.. documents[true]], [.. documents[false]], letters) { Notice = notice };
     }
 
     static BankNotice? TryReadNotice(string path)

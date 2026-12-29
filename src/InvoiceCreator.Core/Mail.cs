@@ -75,6 +75,56 @@ public interface IMailbox
 
 public static class Mail
 {
+    /// <summary>Сохраняет недостающие письма в папки приходов и возвращает письма без папки: новые уведомления и прочие.
+    /// cache избавляет от повторной загрузки, пока приложение открыто.</summary>
+    public static async Task<(List<NewLetter> New, List<Letter> Others)> Sync(IMailbox box, List<Client> clients, List<string> roots, Settings profiles,
+        Dictionary<string, MailMessage> cache)
+    {
+        var address = clients[0].Mailbox;
+        var heads = await box.Find(Query(clients));
+        var known = await Task.Run(() => Archive.Scan(roots).Select(i => i.Folder).Distinct().Select(Archive.Known).ToList());
+        var stored = known.SelectMany(k => k.MessageIds).Concat(roots.Distinct().SelectMany(r => Archive.MessageIds(Accounts.Folder(r)))).ToHashSet();
+        List<MailMessage> messages = [];
+        // Порциями: письма с документами весят по несколько мегабайт.
+        foreach (var part in heads.Where(h => !stored.Contains(h.MessageId)).Chunk(5))
+            messages.AddRange(await Task.WhenAll(part.Select(async h =>
+                cache.TryGetValue(address + h.Id, out var m) ? m : cache[address + h.Id] = await box.Read(h.Id))));
+
+        return await Task.Run(() =>
+        {
+            List<NewLetter> found = [];
+            List<Letter> others = [];
+            List<MailMessage> rest = [];
+            LetterKind Kind(MailMessage m) => m.Mine ? LetterKind.Sent : clients.Any(c => IsFrom(m.Mime, c.StatementFrom)) ? LetterKind.Statement : LetterKind.Bank;
+            bool Save(MailMessage m, List<KnownInflow> owners)
+            {
+                // Без Message-ID письмо не узнать при следующей проверке, и оно сохранялось бы снова и снова.
+                foreach (var owner in m.Id == "" ? [] : owners)
+                {
+                    Archive.SaveLetter(owner.Folder, m, Kind(m));
+                    owner.Add(m);
+                }
+                return owners.Count > 0;
+            }
+            foreach (var m in messages.OrderBy(m => m.Mime.Date))
+                if (Save(m, Owners(m, known))) { }
+                else if (Kind(m) == LetterKind.Bank && m.Files.Select(f => (File: f, Notice: f.Notice(allowFilled: false))).FirstOrDefault(f => f.Notice != null) is { Notice: { } notice } letter)
+                    found.Add(new(m, letter.File, notice, profiles.FindClient(notice.Payer)?.Name ?? ""));
+                else if (Kind(m) != LetterKind.Statement || !Accounts.Save(clients.First(c => IsFrom(m.Mime, c.StatementFrom)).OutputRoot, m)) rest.Add(m);
+            // Каждое найденное письмо может указать на соседние, поэтому проход повторяется, пока находятся новые.
+            while (rest.RemoveAll(m => m.Files.All(f => f.Notice(allowFilled: true) == null) && Save(m, Linked(m, known))) > 0) { }
+            others.AddRange(rest.Select(m => new Letter(Kind(m), m.Mime.Date.LocalDateTime, m) { CanAttach = m.Id != "" }));
+            return (found, others);
+        });
+    }
+
+    /// <summary>Убирает письма банка и заказчика из «Входящих» в папку из профиля.</summary>
+    public static async Task MoveLetters(IMailbox box, Client client)
+    {
+        var ids = (await box.Find($"{Query([client])} -label:{LabelKey(client.MailLabel)}")).Select(h => h.Id).ToList();
+        if (ids.Count > 0) await box.Move(ids, client.MailLabel);
+    }
+
     public static bool IsAddress(string s) => Regex.IsMatch(s, @"^[\w.+\-]+@[\w\-]+(\.[\w\-]+)+$");
 
     /// <summary>Список адресов или доменов из поля настроек.</summary>
@@ -203,6 +253,29 @@ public static class Mail
         foreach (var file in reply.Files) body.Attachments.Add(file.FullPath);
         m.Body = body.ToMessageBody();
         return m;
+    }
+
+    /// <summary>Отправляет ответ в нужную переписку и возвращает идентификатор письма.</summary>
+    public static async Task<string> Send(IMailbox box, Reply reply, MimeMessage message)
+    {
+        var thread = reply.AnswerTo?.MessageId is { } last ? (await box.Find("rfc822msgid:" + last)).FirstOrDefault()?.ThreadId : null;
+        return await box.Send(thread, message);
+    }
+
+    /// <summary>Сохраняет отправленное письмо в папку прихода. false — письмо ушло, но копии пока нет.</summary>
+    public static async Task<bool> Keep(IMailbox box, string id, Client client, string folder)
+    {
+        var saved = false;
+        try
+        {
+            // Копия читается обратно из Gmail: там письмо уже с окончательным номером.
+            var letter = await box.Read(id);
+            await Task.Run(() => Archive.SaveLetter(folder, letter, LetterKind.Sent));
+            saved = true;
+            if (client.MailLabel != "") await box.Move([id], client.MailLabel);
+        }
+        catch (Exception) { } // письмо уже у банка: ошибка копии не должна выглядеть как неотправка
+        return saved;
     }
 
     public static InternetAddressList Addresses(string text)

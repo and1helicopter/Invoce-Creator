@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -916,5 +916,197 @@ The old invoice will be deleted:
   </data>
   <data name="Название фирмы: идёт в письмо и в имя файла бланка" xml:space="preserve">
     <value>Company name: used in the letter and the bank form file name</value>
+  </data>
+  <data name="Версия {0}" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Папка InvoiceCreator не найдена в Google Drive." xml:space="preserve">
+    <value>There is no InvoiceCreator folder in Google Drive.</value>
+  </data>
+  <data name="Файл скачался с ошибкой: {0}" xml:space="preserve">
+    <value>The file did not download correctly: {0}</value>
+  </data>
+  <data name="Google Drive ответил ошибкой {0}." xml:space="preserve">
+    <value>Google Drive returned error {0}.</value>
+  </data>
+  <data name="синхронизация…" xml:space="preserve">
+    <value>syncing…</value>
+  </data>
+  <data name="обновлено в {0:HH:mm}" xml:space="preserve">
+    <value>updated at {0:HH:mm}</value>
+  </data>
+  <data name="нет связи" xml:space="preserve">
+    <value>offline</value>
+  </data>
+  <data name="не обновлено" xml:space="preserve">
+    <value>not updated</value>
+  </data>
+  <data name="Назад" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Войдите в Google, чтобы увидеть свои документы и счета." xml:space="preserve">
+    <value>Sign in to Google to see your documents and accounts.</value>
+  </data>
+  <data name="Войти через Google" xml:space="preserve">
+    <value>Sign in with Google</value>
+  </data>
+  <data name="Загружаю…" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="В папке InvoiceCreator пока нет приходов." xml:space="preserve">
+    <value>There are no inflows in the InvoiceCreator folder yet.</value>
+  </data>
+  <data name="Получено за {0} год" xml:space="preserve">
+    <value>Received in {0}</value>
+  </data>
+  <data name="{0} · письмо банка от {1:dd.MM.yyyy}" xml:space="preserve">
+    <value>{0} · bank letter of {1:dd.MM.yyyy}</value>
+  </data>
+  <data name="Письмо" xml:space="preserve">
+    <value>Letter</value>
+  </data>
+  <data name="Документы" xml:space="preserve">
+    <value>Documents</value>
+  </data>
+  <data name="В банк" xml:space="preserve">
+    <value>To the bank</value>
+  </data>
+  <data name="Из банка" xml:space="preserve">
+    <value>From the bank</value>
+  </data>
+  <data name="Переписка" xml:space="preserve">
+    <value>Letters</value>
+  </data>
+  <data name="Пока открываются только PDF." xml:space="preserve">
+    <value>Only PDF files open for now.</value>
+  </data>
+  <data name="Выписок в папке пока нет." xml:space="preserve">
+    <value>There are no statements in the folder yet.</value>
+  </data>
+  <data name="Всего в евро" xml:space="preserve">
+    <value>Total in euros</value>
+  </data>
+  <data name="Аккаунт Google" xml:space="preserve">
+    <value>Google account</value>
+  </data>
+  <data name="Последняя синхронизация" xml:space="preserve">
+    <value>Last sync</value>
+  </data>
+  <data name="ещё не было" xml:space="preserve">
+    <value>not yet</value>
+  </data>
+  <data name="Версия" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Синхронизировать" xml:space="preserve">
+    <value>Sync</value>
+  </data>
+  <data name="Сначала подключите Gmail в настройках." xml:space="preserve">
+    <value>Connect Gmail in settings first.</value>
+  </data>
+  <data name="Чтобы телефон видел документы, держите их в папке InvoiceCreator в Google Drive." xml:space="preserve">
+    <value>For the phone to see the documents, keep them in the InvoiceCreator folder in Google Drive.</value>
+  </data>
+  <data name="Настройки изменены и на этом компьютере, и в Google. Взять настройки из Google? «Нет» — оставить здешние." xml:space="preserve">
+    <value>Settings changed both on this computer and in Google. Take the ones from Google? “No” keeps the local ones.</value>
+  </data>
+  <data name="Настройки для телефона обновлены в {0:HH:mm}" xml:space="preserve">
+    <value>Phone settings updated at {0:HH:mm}</value>
+  </data>
+  <data name="Настройки для телефона не обновлены: " xml:space="preserve">
+    <value>Phone settings not updated: </value>
+  </data>
+  <data name="Настройки для телефона" xml:space="preserve">
+    <value>Phone settings</value>
+  </data>
+  <data name="Сначала выгрузите настройки: на компьютере «Настройки» → «Настройки для телефона»." xml:space="preserve">
+    <value>Export the settings first: on the computer, “Settings” → “Phone settings”.</value>
+  </data>
+  <data name="не выбран" xml:space="preserve">
+    <value>not chosen</value>
+  </data>
+  <data name="Проверка" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Сумма из письма банка" xml:space="preserve">
+    <value>Amount from the bank letter</value>
+  </data>
+  <data name="Без связи не проверить, не созданы ли документы на компьютере." xml:space="preserve">
+    <value>Without a connection there is no way to check whether the documents were already created on the computer.</value>
+  </data>
+  <data name="По этому письму документы уже есть." xml:space="preserve">
+    <value>Documents for this letter already exist.</value>
+  </data>
+  <data name="Заменить" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="Документы созданы. Откройте их и проверьте перед отправкой." xml:space="preserve">
+    <value>Documents created. Open and check them before sending.</value>
+  </data>
+  <data name="Письмо в банк" xml:space="preserve">
+    <value>Letter to the bank</value>
+  </data>
+  <data name="Вложения" xml:space="preserve">
+    <value>Attachments</value>
+  </data>
+  <data name="Без связи отправить нельзя." xml:space="preserve">
+    <value>Cannot send without a connection.</value>
+  </data>
+  <data name="Письмо по этому приходу уже отправлено." xml:space="preserve">
+    <value>The letter for this inflow has already been sent.</value>
+  </data>
+  <data name="Отправка идёт из {0}, а вы вошли в другой аккаунт." xml:space="preserve">
+    <value>The letter goes from {0}, but you are signed in to another account.</value>
+  </data>
+  <data name="Войдите в Google снова." xml:space="preserve">
+    <value>Sign in to Google again.</value>
+  </data>
+  <data name="Файл изменён и на телефоне, и в Google Drive:
+{0}
+
+Какой оставить?" xml:space="preserve">
+    <value>The file changed both on the phone and in Google Drive:
+{0}
+
+Which one to keep?</value>
+  </data>
+  <data name="С телефона" xml:space="preserve">
+    <value>Phone’s</value>
+  </data>
+  <data name="Из Drive" xml:space="preserve">
+    <value>Drive’s</value>
+  </data>
+  <data name="Позже" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="Чтобы создавать и отправлять документы, на компьютере откройте настройки и нажмите «Настройки для телефона»." xml:space="preserve">
+    <value>To create and send documents, open the settings on the computer and press “Phone settings”.</value>
+  </data>
+  <data name="Отправить в банк" xml:space="preserve">
+    <value>Send to the bank</value>
+  </data>
+  <data name="Настройки с компьютера" xml:space="preserve">
+    <value>Settings from the computer</value>
+  </data>
+  <data name="не получены" xml:space="preserve">
+    <value>not received</value>
+  </data>
+  <data name="Документы общие с компьютером: папка InvoiceCreator в Google Drive." xml:space="preserve">
+    <value>Documents are shared with the computer: the InvoiceCreator folder in Google Drive.</value>
+  </data>
+  <data name="Токен Zenmoney задаётся на компьютере; после этого нажмите там «Настройки для телефона»." xml:space="preserve">
+    <value>The Zenmoney token is set on the computer; then press “Phone settings” there.</value>
+  </data>
+  <data name="С даты" xml:space="preserve">
+    <value>From date</value>
+  </data>
+  <data name="Какие счета куда отправлять" xml:space="preserve">
+    <value>Which accounts go where</value>
+  </data>
+  <data name="Проверить" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="Общие настройки в Google не найдены." xml:space="preserve">
+    <value>Shared settings were not found in Google.</value>
   </data>
 </root>

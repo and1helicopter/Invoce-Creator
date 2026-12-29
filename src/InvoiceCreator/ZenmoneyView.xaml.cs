@@ -153,7 +153,12 @@ public partial class ZenmoneyView : UserControl
         Status.Text = L.F($"Отправлено операций: {plan.New.Count}.");
     });
 
-    async void OnConfirm(object sender, RoutedEventArgs e) => await ConfirmSend();
+    async void OnConfirm(object sender, RoutedEventArgs e)
+    {
+        var window = (MainWindow)Window.GetWindow(this);
+        await ConfirmSend();
+        await window.SharePhone(ask: false);
+    }
 
     void OnCancelPreview(object sender, RoutedEventArgs e) => ClosePreview();
 
