@@ -1,0 +1,920 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Без инвойса" xml:space="preserve">
+    <value>No invoice</value>
+  </data>
+  <data name="Инвойс № {0}" xml:space="preserve">
+    <value>Invoice No. {0}</value>
+  </data>
+  <data name="Ваше письмо" xml:space="preserve">
+    <value>Your letter</value>
+  </data>
+  <data name="Выписка банка" xml:space="preserve">
+    <value>Bank statement</value>
+  </data>
+  <data name="Письмо банка" xml:space="preserve">
+    <value>Bank letter</value>
+  </data>
+  <data name="письмо банка от {0:dd.MM.yyyy}" xml:space="preserve">
+    <value>bank letter of {0:dd.MM.yyyy}</value>
+  </data>
+  <data name="Новое письмо банка" xml:space="preserve">
+    <value>New bank letter</value>
+  </data>
+  <data name="Прочее" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="«{0}» уже есть в этой папке. Заменить?" xml:space="preserve">
+    <value>"{0}" is already in this folder. Replace it?</value>
+  </data>
+  <data name="Папка для копий должна быть отдельно от документов: {0}" xml:space="preserve">
+    <value>The folder for copies must be separate from the documents: {0}</value>
+  </data>
+  <data name="папка недоступна" xml:space="preserve">
+    <value>the folder is not available</value>
+  </data>
+  <data name="Это не похоже на «Obaveštenje o prilivu» от банка." xml:space="preserve">
+    <value>This does not look like the bank's "Obaveštenje o prilivu".</value>
+  </data>
+  <data name="Этот бланк уже заполнен. Выберите исходный файл от банка." xml:space="preserve">
+    <value>This form is already filled in. Choose the original file from the bank.</value>
+  </data>
+  <data name="Не удалось прочитать сумму или дату: банк мог изменить формат бланка." xml:space="preserve">
+    <value>Could not read the amount or the date: the bank may have changed the form.</value>
+  </data>
+  <data name="Неверная дата в файле банка: {0}" xml:space="preserve">
+    <value>Wrong date in the bank file: {0}</value>
+  </data>
+  <data name="Укажите номер инвойса (без символов / \ : * ? &quot; &lt; &gt; |)." xml:space="preserve">
+    <value>Enter the invoice number (without / \ : * ? " &lt; &gt; |).</value>
+  </data>
+  <data name="Сумма должна быть больше нуля." xml:space="preserve">
+    <value>The amount must be greater than zero.</value>
+  </data>
+  <data name="Конец периода раньше начала." xml:space="preserve">
+    <value>The period ends before it starts.</value>
+  </data>
+  <data name="Укажите папку для документов в настройках." xml:space="preserve">
+    <value>Choose a folder for documents in the settings.</value>
+  </data>
+  <data name="Укажите код и описание услуги в профиле заказчика." xml:space="preserve">
+    <value>Enter the service code and description in the client profile.</value>
+  </data>
+  <data name="Код или описание услуги не поместится в бланк: максимум 5 и 40 символов." xml:space="preserve">
+    <value>The service code or description does not fit the form: 5 and 40 characters at most.</value>
+  </data>
+  <data name="Не найден шаблон инвойса: {0}" xml:space="preserve">
+    <value>Invoice template not found: {0}</value>
+  </data>
+  <data name="Не найден договор: {0}" xml:space="preserve">
+    <value>Contract not found: {0}</value>
+  </data>
+  <data name="Не найдено допсоглашение: {0}" xml:space="preserve">
+    <value>Annex not found: {0}</value>
+  </data>
+  <data name="У договора и допсоглашений должны быть разные имена файлов." xml:space="preserve">
+    <value>The contract and the annexes must have different file names.</value>
+  </data>
+  <data name="Банк прислал {0}, а в шаблоне инвойса этой валюты нет." xml:space="preserve">
+    <value>The bank sent {0}, but the invoice template does not have this currency.</value>
+  </data>
+  <data name="Не найден файл подписи: {0}" xml:space="preserve">
+    <value>Signature file not found: {0}</value>
+  </data>
+  <data name="Банк изменил формат бланка: не найдены таблицы для заполнения." xml:space="preserve">
+    <value>The bank changed the form: the tables to fill in were not found.</value>
+  </data>
+  <data name="В шаблоне инвойса нет нужных полей. Проверьте файл шаблона." xml:space="preserve">
+    <value>The invoice template lacks the required fields. Check the template file.</value>
+  </data>
+  <data name="Вы вошли в {0}, а в профиле указан {1}." xml:space="preserve">
+    <value>You signed in as {0}, but the profile says {1}.</value>
+  </data>
+  <data name="Это не файл доступа Google. Нужен JSON клиента с типом Desktop app." xml:space="preserve">
+    <value>This is not a Google access file. A client JSON of the type Desktop app is needed.</value>
+  </data>
+  <data name="Подключите Gmail в настройках." xml:space="preserve">
+    <value>Connect Gmail in the settings.</value>
+  </data>
+  <data name="Вход в Google не завершён. Попробуйте ещё раз." xml:space="preserve">
+    <value>Google sign-in was not completed. Try again.</value>
+  </data>
+  <data name="Google выдал не все разрешения. Подключите почту снова и разрешите читать, отправлять и раскладывать письма." xml:space="preserve">
+    <value>Google did not grant all permissions. Connect the mailbox again and allow reading, sending and organising mail.</value>
+  </data>
+  <data name="Доступ к Gmail закончился. Подключите почту снова." xml:space="preserve">
+    <value>Access to Gmail has expired. Connect the mailbox again.</value>
+  </data>
+  <data name="Вы не дали доступ к Gmail." xml:space="preserve">
+    <value>You did not allow access to Gmail.</value>
+  </data>
+  <data name="Google отказал в доступе. Проверьте, что в проекте включён Gmail API. " xml:space="preserve">
+    <value>Google denied access. Check that Gmail API is enabled in the project. </value>
+  </data>
+  <data name="Нет связи с Gmail. Проверьте интернет." xml:space="preserve">
+    <value>No connection to Gmail. Check the internet.</value>
+  </data>
+  <data name="В Gmail нет папки «{0}»." xml:space="preserve">
+    <value>Gmail has no folder "{0}".</value>
+  </data>
+  <data name="Отправка не подтверждена: {0}&#10;Проверьте «Отправленные» в Gmail, прежде чем повторять." xml:space="preserve">
+    <value>Sending was not confirmed: {0}
+Check "Sent" in Gmail before trying again.</value>
+  </data>
+  <data name="Письмо от {0:dd.MM.yyyy HH:mm}, {1}" xml:space="preserve">
+    <value>Letter of {0:dd.MM.yyyy HH:mm}, {1}</value>
+  </data>
+  <data name="Кому: {0}&#10;Тема: {1}" xml:space="preserve">
+    <value>To: {0}
+Subject: {1}</value>
+  </data>
+  <data name="Неверный адрес: {0}" xml:space="preserve">
+    <value>Wrong address: {0}</value>
+  </data>
+  <data name=", копия: {0}" xml:space="preserve">
+    <value>, copy: {0}</value>
+  </data>
+  <data name="укажите адреса в настройках" xml:space="preserve">
+    <value>enter the addresses in the settings</value>
+  </data>
+  <data name="Укажите в профиле {0} почтовый ящик и адрес, куда отправлять документы." xml:space="preserve">
+    <value>Enter the mailbox and the address for sending documents in the profile {0}.</value>
+  </data>
+  <data name="Напишите текст письма." xml:space="preserve">
+    <value>Write the text of the letter.</value>
+  </data>
+  <data name="Не найдено вложение: {0}" xml:space="preserve">
+    <value>Attachment not found: {0}</value>
+  </data>
+  <data name="Не получилось: " xml:space="preserve">
+    <value>Something went wrong: </value>
+  </data>
+  <data name="Почта не настроена" xml:space="preserve">
+    <value>Mail is not set up</value>
+  </data>
+  <data name="Проверяю почту…" xml:space="preserve">
+    <value>Checking mail…</value>
+  </data>
+  <data name="{0} не подключён, откройте настройки." xml:space="preserve">
+    <value>{0} is not connected, open the settings.</value>
+  </data>
+  <data name="Почта проверена в {0:HH:mm}" xml:space="preserve">
+    <value>Mail checked at {0:HH:mm}</value>
+  </data>
+  <data name="Почта не проверена. " xml:space="preserve">
+    <value>Mail was not checked. </value>
+  </data>
+  <data name="&#10;Письма не разложены. " xml:space="preserve">
+    <value>
+Letters were not moved. </value>
+  </data>
+  <data name="Копии обновлены в {0:HH:mm}" xml:space="preserve">
+    <value>Copies updated at {0:HH:mm}</value>
+  </data>
+  <data name="Копии не обновлены. " xml:space="preserve">
+    <value>Copies were not updated. </value>
+  </data>
+  <data name="Новое письмо банка. {0}" xml:space="preserve">
+    <value>New bank letter. {0}</value>
+  </data>
+  <data name="Новых писем банка: {0}" xml:space="preserve">
+    <value>New bank letters: {0}</value>
+  </data>
+  <data name="Отправляю…" xml:space="preserve">
+    <value>Sending…</value>
+  </data>
+  <data name="&#10;Копия: {0}" xml:space="preserve">
+    <value>
+Copy: {0}</value>
+  </data>
+  <data name="нет" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="Отправить письмо?&#10;&#10;Кому: {0}{1}&#10;Тема: {2}&#10;&#10;Вложения:&#10;{3}" xml:space="preserve">
+    <value>Send the letter?
+
+To: {0}{1}
+Subject: {2}
+
+Attachments:
+{3}</value>
+  </data>
+  <data name="Письмо отправлено" xml:space="preserve">
+    <value>Letter sent</value>
+  </data>
+  <data name="Письмо отправлено. Копия появится здесь после проверки почты." xml:space="preserve">
+    <value>Letter sent. A copy will appear here after the next mail check.</value>
+  </data>
+  <data name="Завершите вход в браузере…" xml:space="preserve">
+    <value>Finish signing in in the browser…</value>
+  </data>
+  <data name="Укажите адрес почтового ящика." xml:space="preserve">
+    <value>Enter the mailbox address.</value>
+  </data>
+  <data name="Ящик подключён" xml:space="preserve">
+    <value>Mailbox connected</value>
+  </data>
+  <data name="Ящик не подключён" xml:space="preserve">
+    <value>Mailbox not connected</value>
+  </data>
+  <data name="Выбрать файл и подключить" xml:space="preserve">
+    <value>Choose file and connect</value>
+  </data>
+  <data name="Подключить Gmail" xml:space="preserve">
+    <value>Connect Gmail</value>
+  </data>
+  <data name="Файл доступа Google|*.json" xml:space="preserve">
+    <value>Google access file|*.json</value>
+  </data>
+  <data name="Отключить {0}? Сохранённые письма останутся в папках." xml:space="preserve">
+    <value>Disconnect {0}? Saved letters will stay in the folders.</value>
+  </data>
+  <data name="Отключаю…" xml:space="preserve">
+    <value>Disconnecting…</value>
+  </data>
+  <data name="Вернуть письмо к исходному виду?" xml:space="preserve">
+    <value>Reset the letter to its original text?</value>
+  </data>
+  <data name="Все файлы|*.*" xml:space="preserve">
+    <value>All files|*.*</value>
+  </data>
+  <data name="Текст скопирован" xml:space="preserve">
+    <value>Text copied</value>
+  </data>
+  <data name="В папке нет исходного письма банка (файл «… empty.pdf»). Добавьте его и повторите." xml:space="preserve">
+    <value>The folder has no original bank letter (the file "… empty.pdf"). Add it and try again.</value>
+  </data>
+  <data name="Сумма, {0}" xml:space="preserve">
+    <value>Amount, {0}</value>
+  </data>
+  <data name="Даты и сумма взяты из письма банка. Если раньше вы меняли их вручную, исправьте снова." xml:space="preserve">
+    <value>Dates and amount come from the bank letter. If you changed them by hand before, correct them again.</value>
+  </data>
+  <data name="В письме банка инвойс № {0}, а в архиве № {1}. Проверьте номер." xml:space="preserve">
+    <value>The bank letter says invoice No. {0}, but the archive says No. {1}. Check the number.</value>
+  </data>
+  <data name="Банк не указал номер или дату инвойса. Проверьте их вручную." xml:space="preserve">
+    <value>The bank did not give the invoice number or date. Check them by hand.</value>
+  </data>
+  <data name="Плательщик не найден среди заказчиков. Выберите заказчика или добавьте его профиль в настройках." xml:space="preserve">
+    <value>The payer is not among the clients. Choose a client or add a profile in the settings.</value>
+  </data>
+  <data name="В письме банка другой плательщик, не {0}." xml:space="preserve">
+    <value>The bank letter names another payer, not {0}.</value>
+  </data>
+  <data name="В шаблоне инвойса не найдено название {0}. Проверьте, тот ли это шаблон." xml:space="preserve">
+    <value>The invoice template does not mention {0}. Check that it is the right template.</value>
+  </data>
+  <data name="Удержана комиссия {0}. Сверьте сумму инвойса." xml:space="preserve">
+    <value>A commission of {0} was deducted. Check the invoice amount.</value>
+  </data>
+  <data name="Сумма указана неверно. Пример: 1 234,56" xml:space="preserve">
+    <value>Wrong amount. Example: 1 234,56</value>
+  </data>
+  <data name="Заполните все даты." xml:space="preserve">
+    <value>Fill in all dates.</value>
+  </data>
+  <data name="Выберите заказчика." xml:space="preserve">
+    <value>Choose a client.</value>
+  </data>
+  <data name="В папке {0} уже есть:&#10;&#10;{1}&#10;&#10;Заменить?" xml:space="preserve">
+    <value>The folder {0} already has:
+
+{1}
+
+Replace?</value>
+  </data>
+  <data name="&#10;&#10;Старый инвойс будет удалён:&#10;{0}" xml:space="preserve">
+    <value>
+
+The old invoice will be deleted:
+{0}</value>
+  </data>
+  <data name="Месяц инвойса изменился. Старые документы остались в папке {0}." xml:space="preserve">
+    <value>The invoice month has changed. The old documents stay in the folder {0}.</value>
+  </data>
+  <data name="Всего: {0}" xml:space="preserve">
+    <value>Total: {0}</value>
+  </data>
+  <data name="Не получилось прочитать папку: " xml:space="preserve">
+    <value>Could not read the folder: </value>
+  </data>
+  <data name="Здесь показываются только PDF. Сохраните файл или откройте его в другой программе." xml:space="preserve">
+    <value>Only PDF files are shown here. Save the file or open it in another program.</value>
+  </data>
+  <data name="Не получилось показать файл: " xml:space="preserve">
+    <value>Could not show the file: </value>
+  </data>
+  <data name="Новый заказчик" xml:space="preserve">
+    <value>New client</value>
+  </data>
+  <data name="Картинки|*.png;*.jpg;*.jpeg" xml:space="preserve">
+    <value>Images|*.png;*.jpg;*.jpeg</value>
+  </data>
+  <data name="Укажите название заказчика (без символов / \ : * ? &quot; &lt; &gt; |)." xml:space="preserve">
+    <value>Enter the client name (without / \ : * ? " &lt; &gt; |).</value>
+  </data>
+  <data name="В названии папки Gmail не должно быть кавычек и скобок." xml:space="preserve">
+    <value>The Gmail folder name must not contain quotes or brackets.</value>
+  </data>
+  <data name="{0}: укажите почтовый ящик." xml:space="preserve">
+    <value>{0}: enter the mailbox.</value>
+  </data>
+  <data name="Названия заказчиков не должны повторяться." xml:space="preserve">
+    <value>Client names must be different.</value>
+  </data>
+  <data name="Без подписи" xml:space="preserve">
+    <value>No signature</value>
+  </data>
+  <data name="Не удалось открыть картинку. Подойдёт PNG или JPG." xml:space="preserve">
+    <value>Could not open the image. Use PNG or JPG.</value>
+  </data>
+  <data name="На картинке не видно подписи." xml:space="preserve">
+    <value>No signature is visible in the image.</value>
+  </data>
+  <data name="Посмотреть" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="Посмотреть вложение" xml:space="preserve">
+    <value>View attachment</value>
+  </data>
+  <data name="Заполнить документы" xml:space="preserve">
+    <value>Fill in documents</value>
+  </data>
+  <data name="Посмотреть бланк" xml:space="preserve">
+    <value>View form</value>
+  </data>
+  <data name="Переписка с банком" xml:space="preserve">
+    <value>Letters with the bank</value>
+  </data>
+  <data name="Новое письмо банку" xml:space="preserve">
+    <value>New letter to the bank</value>
+  </data>
+  <data name="Текст письма" xml:space="preserve">
+    <value>Letter text</value>
+  </data>
+  <data name="Убрать" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Отправить" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Приложить файл" xml:space="preserve">
+    <value>Attach file</value>
+  </data>
+  <data name="Скопировать текст" xml:space="preserve">
+    <value>Copy text</value>
+  </data>
+  <data name="Сбросить" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Добавить" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Пришло из банка" xml:space="preserve">
+    <value>Received from the bank</value>
+  </data>
+  <data name="Документы для банка" xml:space="preserve">
+    <value>Documents for the bank</value>
+  </data>
+  <data name="Написать банку" xml:space="preserve">
+    <value>Write to the bank</value>
+  </data>
+  <data name="Перезаполнить" xml:space="preserve">
+    <value>Fill in again</value>
+  </data>
+  <data name="Открыть папку" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Настройки" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Приходы" xml:space="preserve">
+    <value>Inflows</value>
+  </data>
+  <data name="Открыть" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Проверить почту" xml:space="preserve">
+    <value>Check mail</value>
+  </data>
+  <data name="Загрузить PDF банка" xml:space="preserve">
+    <value>Load bank PDF</value>
+  </data>
+  <data name="Архив по месяцам" xml:space="preserve">
+    <value>Archive by month</value>
+  </data>
+  <data name="Перетащите PDF от банка" xml:space="preserve">
+    <value>Drop the bank PDF here</value>
+  </data>
+  <data name="Выбрать файл" xml:space="preserve">
+    <value>Choose file</value>
+  </data>
+  <data name="Выбрать другой PDF" xml:space="preserve">
+    <value>Choose another PDF</value>
+  </data>
+  <data name="Создать документы" xml:space="preserve">
+    <value>Create documents</value>
+  </data>
+  <data name="Проверьте данные" xml:space="preserve">
+    <value>Check the data</value>
+  </data>
+  <data name="Заказчик" xml:space="preserve">
+    <value>Client</value>
+  </data>
+  <data name="Номер инвойса" xml:space="preserve">
+    <value>Invoice number</value>
+  </data>
+  <data name="Период с" xml:space="preserve">
+    <value>Period from</value>
+  </data>
+  <data name="Дата инвойса" xml:space="preserve">
+    <value>Invoice date</value>
+  </data>
+  <data name="Период по" xml:space="preserve">
+    <value>Period to</value>
+  </data>
+  <data name="Дата письма банка" xml:space="preserve">
+    <value>Bank letter date</value>
+  </data>
+  <data name="Папка для документов" xml:space="preserve">
+    <value>Document folder</value>
+  </data>
+  <data name="Будут созданы" xml:space="preserve">
+    <value>Will be created</value>
+  </data>
+  <data name="Открыть в программе" xml:space="preserve">
+    <value>Open in program</value>
+  </data>
+  <data name="Сохранить как" xml:space="preserve">
+    <value>Save as</value>
+  </data>
+  <data name="Страница документа" xml:space="preserve">
+    <value>Document page</value>
+  </data>
+  <data name="Сохранить" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Отмена" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Заказчики" xml:space="preserve">
+    <value>Clients</value>
+  </data>
+  <data name="Тема" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Светлая" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Тёмная" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Удалить профиль" xml:space="preserve">
+    <value>Delete profile</value>
+  </data>
+  <data name="Название, как в письме банка" xml:space="preserve">
+    <value>Name as in the bank letter</value>
+  </data>
+  <data name="Где хранить документы" xml:space="preserve">
+    <value>Where to keep documents</value>
+  </data>
+  <data name="Обзор" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Шаблон инвойса" xml:space="preserve">
+    <value>Invoice template</value>
+  </data>
+  <data name="Договор" xml:space="preserve">
+    <value>Contract</value>
+  </data>
+  <data name="Допсоглашения" xml:space="preserve">
+    <value>Annexes</value>
+  </data>
+  <data name="Добавить допсоглашение" xml:space="preserve">
+    <value>Add annex</value>
+  </data>
+  <data name="Подпись на бланке банка" xml:space="preserve">
+    <value>Signature on the bank form</value>
+  </data>
+  <data name="Подпись на инвойсе" xml:space="preserve">
+    <value>Signature on the invoice</value>
+  </data>
+  <data name="Почта" xml:space="preserve">
+    <value>Mail</value>
+  </data>
+  <data name="Ваш ящик Gmail" xml:space="preserve">
+    <value>Your Gmail mailbox</value>
+  </data>
+  <data name="Доступ к Gmail настраивается один раз" xml:space="preserve">
+    <value>Gmail access is set up once</value>
+  </data>
+  <data name="1. Войдите в тот же аккаунт Google, что и почта. Выберите тип Desktop app, нажмите Continue и Download JSON." xml:space="preserve">
+    <value>1. Sign in to the same Google account as your mail. Choose the type Desktop app, then click Continue and Download JSON.</value>
+  </data>
+  <data name="Создать доступ" xml:space="preserve">
+    <value>Create access</value>
+  </data>
+  <data name="2. Включите Gmail API в том же проекте." xml:space="preserve">
+    <value>2. Enable Gmail API in the same project.</value>
+  </data>
+  <data name="Включить Gmail API" xml:space="preserve">
+    <value>Enable Gmail API</value>
+  </data>
+  <data name="3. Выберите скачанный файл и войдите в свою почту." xml:space="preserve">
+    <value>3. Choose the downloaded file and sign in to your mail.</value>
+  </data>
+  <data name="Отключить" xml:space="preserve">
+    <value>Disconnect</value>
+  </data>
+  <data name="Откуда приходят уведомления о приходе (через запятую)" xml:space="preserve">
+    <value>Addresses that send inflow notices (comma-separated)</value>
+  </data>
+  <data name="Откуда приходят выписки по счёту" xml:space="preserve">
+    <value>Addresses that send account statements</value>
+  </data>
+  <data name="Куда отправлять документы" xml:space="preserve">
+    <value>Where to send documents</value>
+  </data>
+  <data name="Копия" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Папка в Gmail, куда складывать письма банка и ваши ответы" xml:space="preserve">
+    <value>Gmail folder for bank letters and your answers</value>
+  </data>
+  <data name="Тема письма" xml:space="preserve">
+    <value>Letter subject</value>
+  </data>
+  <data name="Текст письма (пусто: стандартный)" xml:space="preserve">
+    <value>Letter text (empty: standard)</value>
+  </data>
+  <data name="Копии документов всех заказчиков" xml:space="preserve">
+    <value>Copies of the documents of all clients</value>
+  </data>
+  <data name="Например, папка Google Drive или внешний диск. Программа копирует туда новые и изменённые файлы и ничего там не удаляет." xml:space="preserve">
+    <value>For example, a Google Drive folder or an external disk. The app copies new and changed files there and deletes nothing.</value>
+  </data>
+  <data name="Добавить папку" xml:space="preserve">
+    <value>Add folder</value>
+  </data>
+  <data name="Требуют действия" xml:space="preserve">
+    <value>Action needed</value>
+  </data>
+  <data name="Ждёт отправки" xml:space="preserve">
+    <value>Ready to send</value>
+  </data>
+  <data name="Банк ответил" xml:space="preserve">
+    <value>The bank replied</value>
+  </data>
+  <data name="Отправлено" xml:space="preserve">
+    <value>Sent</value>
+  </data>
+  <data name="Деньги зачислены" xml:space="preserve">
+    <value>Money credited</value>
+  </data>
+  <data name="Письма без прихода" xml:space="preserve">
+    <value>Letters without an inflow</value>
+  </data>
+  <data name="Счета" xml:space="preserve">
+    <value>Accounts</value>
+  </data>
+  <data name="Перевести" xml:space="preserve">
+    <value>Translate</value>
+  </data>
+  <data name="Отнести к приходу" xml:space="preserve">
+    <value>Assign to an inflow</value>
+  </data>
+  <data name="Здесь лежат выписки и файл zenmoney.json для выгрузки" xml:space="preserve">
+    <value>The statements and the export file zenmoney.json are here</value>
+  </data>
+  <data name="Посмотреть выписку" xml:space="preserve">
+    <value>View statement</value>
+  </data>
+  <data name="Ширина документа" xml:space="preserve">
+    <value>Document width</value>
+  </data>
+  <data name="Закрыть" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Уменьшить" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="Увеличить" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="Не получилось прочитать выписки: " xml:space="preserve">
+    <value>Could not read the statements: </value>
+  </data>
+  <data name="Приходов пока нет." xml:space="preserve">
+    <value>There are no inflows yet.</value>
+  </data>
+  <data name="Выписка № {0} от {1:dd.MM.yyyy} не сошлась с остатком: банк мог изменить её вид." xml:space="preserve">
+    <value>Statement No. {0} of {1:dd.MM.yyyy} does not match its balance: the bank may have changed its layout.</value>
+  </data>
+  <data name="Не удалось прочитать выписку: банк мог изменить её вид." xml:space="preserve">
+    <value>Could not read the statement: the bank may have changed its layout.</value>
+  </data>
+  <data name="Не хватает выписок между {0:dd.MM.yyyy} и {1:dd.MM.yyyy}." xml:space="preserve">
+    <value>Statements are missing between {0:dd.MM.yyyy} and {1:dd.MM.yyyy}.</value>
+  </data>
+  <data name="Поступление" xml:space="preserve">
+    <value>Income</value>
+  </data>
+  <data name="Обмен валюты" xml:space="preserve">
+    <value>Currency exchange</value>
+  </data>
+  <data name="Налоги и взносы" xml:space="preserve">
+    <value>Taxes and contributions</value>
+  </data>
+  <data name="Комиссия банка" xml:space="preserve">
+    <value>Bank fee</value>
+  </data>
+  <data name="Наличные" xml:space="preserve">
+    <value>Cash</value>
+  </data>
+  <data name="Перевод" xml:space="preserve">
+    <value>Transfer</value>
+  </data>
+  <data name="График остатка" xml:space="preserve">
+    <value>Balance chart</value>
+  </data>
+  <data name="Период" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="Месяц" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="3 месяца" xml:space="preserve">
+    <value>3 months</value>
+  </data>
+  <data name="Год" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="Всё время" xml:space="preserve">
+    <value>All time</value>
+  </data>
+  <data name="Пришло" xml:space="preserve">
+    <value>Money in</value>
+  </data>
+  <data name="Ушло" xml:space="preserve">
+    <value>Money out</value>
+  </data>
+  <data name="История операций" xml:space="preserve">
+    <value>Transaction history</value>
+  </data>
+  <data name="На {0:dd.MM.yyyy}, выписка № {1}" xml:space="preserve">
+    <value>As of {0:dd.MM.yyyy}, statement No. {1}</value>
+  </data>
+  <data name="Перевожу…" xml:space="preserve">
+    <value>Translating…</value>
+  </data>
+  <data name="Скрыть перевод" xml:space="preserve">
+    <value>Hide translation</value>
+  </data>
+  <data name="Перевод письма" xml:space="preserve">
+    <value>Letter translation</value>
+  </data>
+  <data name="Письмо не переведено: нет связи с переводчиком или кончился его дневной лимит. " xml:space="preserve">
+    <value>The letter was not translated: no connection to the translator, or its daily limit is used up. </value>
+  </data>
+  <data name="Текст письма переводит служба MyMemory. Известные имена, адреса почты и номера ей не отправляются." xml:space="preserve">
+    <value>The MyMemory service translates the letter text. Known names, e-mail addresses and numbers are not sent to it.</value>
+  </data>
+  <data name="Всего на счетах" xml:space="preserve">
+    <value>Total balance</value>
+  </data>
+  <data name="Валюта общей суммы" xml:space="preserve">
+    <value>Currency of the total</value>
+  </data>
+  <data name="Не удалось узнать курс: " xml:space="preserve">
+    <value>Could not get the exchange rate: </value>
+  </data>
+  <data name="Курс НБС на {0:dd.MM.yyyy}:&#xA;1 EUR = {1} RSD" xml:space="preserve">
+    <value>NBS rate for {0:dd.MM.yyyy}:&#xA;1 EUR = {1} RSD</value>
+  </data>
+  <data name="Личный" xml:space="preserve">
+    <value>Personal</value>
+  </data>
+  <data name="Бизнес" xml:space="preserve">
+    <value>Business</value>
+  </data>
+  <data name="Банк" xml:space="preserve">
+    <value>Bank</value>
+  </data>
+  <data name="Новый банк" xml:space="preserve">
+    <value>New bank</value>
+  </data>
+  <data name="Добавить банк" xml:space="preserve">
+    <value>Add bank</value>
+  </data>
+  <data name="Удалить банк" xml:space="preserve">
+    <value>Delete bank</value>
+  </data>
+  <data name="Название банка" xml:space="preserve">
+    <value>Bank name</value>
+  </data>
+  <data name="Счёт банка" xml:space="preserve">
+    <value>Bank account</value>
+  </data>
+  <data name="Загрузить выписку" xml:space="preserve">
+    <value>Upload statement</value>
+  </data>
+  <data name="Выписка личного счёта (PDF)" xml:space="preserve">
+    <value>Personal account statement (PDF)</value>
+  </data>
+  <data name="Папка выписок личного счёта" xml:space="preserve">
+    <value>Personal account statements folder</value>
+  </data>
+  <data name="Выписки загружаются на экране «Счета». Приходы личного счёта берутся из них." xml:space="preserve">
+    <value>Statements are uploaded on the Accounts screen. Personal account income is taken from them.</value>
+  </data>
+  <data name="Выписок пока нет. Они появятся после проверки почты или загрузки выписки личного счёта." xml:space="preserve">
+    <value>No statements yet. They appear after a mail check or after you upload a personal account statement.</value>
+  </data>
+  <data name="Личный счёт, операции по {0:dd.MM.yyyy}. Остаток посчитан с нуля по загруженным выпискам." xml:space="preserve">
+    <value>Personal account, operations up to {0:dd.MM.yyyy}. The balance is counted from zero using the uploaded statements.</value>
+  </data>
+  <data name="В списке операции с разными статусами. Скачайте его с отбором только по выполненным." xml:space="preserve">
+    <value>The list has operations with different statuses. Download it filtered to completed ones only.</value>
+  </data>
+  <data name="Укажите в настройках банка папку для личных выписок." xml:space="preserve">
+    <value>Set the folder for personal statements in the bank settings.</value>
+  </data>
+  <data name="Это не список операций по счёту." xml:space="preserve">
+    <value>This is not an account transaction list.</value>
+  </data>
+  <data name="Укажите название банка." xml:space="preserve">
+    <value>Enter the bank name.</value>
+  </data>
+  <data name="Названия банков не должны повторяться." xml:space="preserve">
+    <value>Bank names must be unique.</value>
+  </data>
+  <data name="У разных банков должны быть разные папки документов и личных выписок." xml:space="preserve">
+    <value>Different banks need different folders for documents and personal statements.</value>
+  </data>
+  <data name="Удалить можно только банк без заказчиков, и не последний." xml:space="preserve">
+    <value>Only a bank without customers can be deleted, and not the last one.</value>
+  </data>
+  <data name="Выгружать нечего: выписок пока нет." xml:space="preserve">
+    <value>Nothing to export: there are no statements yet.</value>
+  </data>
+  <data name="Выгрузка в Zenmoney" xml:space="preserve">
+    <value>Export to Zenmoney</value>
+  </data>
+  <data name="Операции начиная с даты" xml:space="preserve">
+    <value>Operations starting from</value>
+  </data>
+  <data name="Zenmoney не узнаёт повторы: при следующей выгрузке укажите день после последней загруженной операции." xml:space="preserve">
+    <value>Zenmoney does not detect duplicates: next time choose the day after the last operation you imported.</value>
+  </data>
+  <data name="Сохранить CSV" xml:space="preserve">
+    <value>Save CSV</value>
+  </data>
+  <data name="1. Откройте веб-версию Zenmoney и войдите в свой аккаунт." xml:space="preserve">
+    <value>1. Open the Zenmoney web version and sign in.</value>
+  </data>
+  <data name="Открыть импорт Zenmoney" xml:space="preserve">
+    <value>Open Zenmoney import</value>
+  </data>
+  <data name="2. Один раз создайте счета с точно такими названиями, валютой и начальным остатком:" xml:space="preserve">
+    <value>2. Once, create accounts with exactly these names, currency and opening balance:</value>
+  </data>
+  <data name="3. В разделе «Импорт» выберите сохранённый файл. Разделитель — точка с запятой, строки заголовка нет." xml:space="preserve">
+    <value>3. In «Импорт» (Import) choose the saved file. The delimiter is a semicolon, there is no header row.</value>
+  </data>
+  <data name="4. Назначьте колонкам по порядку:" xml:space="preserve">
+    <value>4. Assign the columns in this order:</value>
+  </data>
+  <data name="Дата, Категория, Плательщик, Комментарий, Счёт, Сумма (расход), Счёт-получатель, Сумма (доход)" xml:space="preserve">
+    <value>Дата (date), Категория (category), Плательщик (payer), Комментарий (comment), Счёт (account), Сумма (расход) (amount spent), Счёт-получатель (receiving account), Сумма (доход) (amount received)</value>
+  </data>
+  <data name="5. Запустите импорт и сверьте остатки счетов. Ошибка «Счёт не найден» означает, что название счёта отличается." xml:space="preserve">
+    <value>5. Run the import and check the account balances. The error «Счёт не найден» (account not found) means an account name differs.</value>
+  </data>
+  <data name="С этой даты операций нет." xml:space="preserve">
+    <value>No operations from this date.</value>
+  </data>
+  <data name="Сохранено операций: {0}." xml:space="preserve">
+    <value>Operations saved: {0}.</value>
+  </data>
+  <data name="Не всё перенесено из папки {0}: такие файлы уже есть в {1}." xml:space="preserve">
+    <value>Not everything was moved from {0}: such files already exist in {1}.</value>
+  </data>
+  <data name="Zenmoney не принял токен. Получите новый." xml:space="preserve">
+    <value>Zenmoney rejected the token. Get a new one.</value>
+  </data>
+  <data name="Zenmoney ответил ошибкой {0}: {1}" xml:space="preserve">
+    <value>Zenmoney returned error {0}: {1}</value>
+  </data>
+  <data name="Zenmoney не вернул пользователя." xml:space="preserve">
+    <value>Zenmoney did not return a user.</value>
+  </data>
+  <data name="Отправить напрямую" xml:space="preserve">
+    <value>Send directly</value>
+  </data>
+  <data name="Получите токен на zerro.app, войдя в свой Zenmoney, и вставьте его сюда. Токен открывает доступ ко всем данным Zenmoney; здесь он хранится зашифрованным." xml:space="preserve">
+    <value>Get a token at zerro.app by signing in to your Zenmoney and paste it here. The token gives access to all your Zenmoney data; it is stored encrypted here.</value>
+  </data>
+  <data name="Получить токен" xml:space="preserve">
+    <value>Get a token</value>
+  </data>
+  <data name="Подключить" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="Токен" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="Выберите, в какой счёт Zenmoney отправлять каждый счёт банка. Уже отправленные операции не повторяются." xml:space="preserve">
+    <value>Choose the Zenmoney account for each bank account. Operations already sent are not repeated.</value>
+  </data>
+  <data name="Отправить в Zenmoney" xml:space="preserve">
+    <value>Send to Zenmoney</value>
+  </data>
+  <data name="Запасной вариант: файл CSV" xml:space="preserve">
+    <value>Fallback: CSV file</value>
+  </data>
+  <data name="Связываюсь с Zenmoney…" xml:space="preserve">
+    <value>Contacting Zenmoney…</value>
+  </data>
+  <data name="Не отправлять" xml:space="preserve">
+    <value>Do not send</value>
+  </data>
+  <data name="Вставьте токен." xml:space="preserve">
+    <value>Paste the token.</value>
+  </data>
+  <data name="Выберите хотя бы один счёт Zenmoney." xml:space="preserve">
+    <value>Choose at least one Zenmoney account.</value>
+  </data>
+  <data name="Отправлять нечего. Уже есть в Zenmoney: {0}." xml:space="preserve">
+    <value>Nothing to send. Already in Zenmoney: {0}.</value>
+  </data>
+  <data name="Отправлено операций: {0}." xml:space="preserve">
+    <value>Operations sent: {0}.</value>
+  </data>
+  <data name="Чтобы отправлять операции, подключите Zenmoney в настройках." xml:space="preserve">
+    <value>Connect Zenmoney in the settings to send operations.</value>
+  </data>
+  <data name="Открыть настройки" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
+  <data name="Zenmoney подключён" xml:space="preserve">
+    <value>Zenmoney is connected</value>
+  </data>
+  <data name="Раздел" xml:space="preserve">
+    <value>Section</value>
+  </data>
+  <data name="Проверьте перед отправкой" xml:space="preserve">
+    <value>Check before sending</value>
+  </data>
+  <data name="Поступления: " xml:space="preserve">
+    <value>Income: </value>
+  </data>
+  <data name="Расходы: " xml:space="preserve">
+    <value>Expenses: </value>
+  </data>
+  <data name="Новых операций: {0}. Уже есть в Zenmoney: {1}." xml:space="preserve">
+    <value>New operations: {0}. Already in Zenmoney: {1}.</value>
+  </data>
+  <data name="Отправить операций: {0}" xml:space="preserve">
+    <value>Send operations: {0}</value>
+  </data>
+  <data name="Возвращено" xml:space="preserve">
+    <value>Returned</value>
+  </data>
+  <data name="Разъединить" xml:space="preserve">
+    <value>Split</value>
+  </data>
+  <data name="Объединить в перевод" xml:space="preserve">
+    <value>Join into a transfer</value>
+  </data>
+  <data name="Снятие и внесение наличных" xml:space="preserve">
+    <value>Cash withdrawal and deposit</value>
+  </data>
+  <data name="Загружаю данные…" xml:space="preserve">
+    <value>Loading data…</value>
+  </data>
+  <data name="В названии фирмы есть символы, недопустимые в имени файла." xml:space="preserve">
+    <value>The company name has characters that are not allowed in a file name.</value>
+  </data>
+  <data name="Ваши данные" xml:space="preserve">
+    <value>Your details</value>
+  </data>
+  <data name="Имя и фамилия, как в подписи письма" xml:space="preserve">
+    <value>Your name, as it signs the letter</value>
+  </data>
+  <data name="Название фирмы: идёт в письмо и в имя файла бланка" xml:space="preserve">
+    <value>Company name: used in the letter and the bank form file name</value>
+  </data>
+</root>

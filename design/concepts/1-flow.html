@@ -1,0 +1,52 @@
+<!doctype html><html lang=ru><meta charset=utf-8><title>Invoice Creator · 1-flow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#80858b;display:grid;justify-content:center;gap:20px;padding:20px}article{width:clamp(800px,100vw,960px);height:clamp(600px,100vh,680px);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;font:15px "Segoe UI";container-type:size;--bg:#f5f8fc;--field:#ffffff;--ink:#162337;--sub:#46566b;--key:#075db7;--on:#ffffff;--rule:#b5c3d3;--err:#b51d35;--r:6px;}
+.dark{--bg:#141c27;--field:#202c3c;--ink:#f1f6ff;--sub:#b9c8dd;--key:#85c1ff;--on:#102033;--rule:#465870;--err:#ff969e;}
+header,nav,footer,button,.line,.brand,.file,.entry,.actions,.pick{display:flex;align-items:center;gap:10px}
+header,footer{padding:0 4cqw;height:10cqh}header{border-bottom:1px solid var(--rule)}.brand{font-size:17px;font-weight:600}svg{width:19px;height:19px;flex:none}.brand svg,.file svg,.line svg,.active,.drop>svg{color:var(--key)}.brand svg{width:25px;height:25px}
+button{font:600 14px "Segoe UI";background:var(--field);border:1px solid var(--rule);color:inherit;padding:0 16px;height:38px;border-radius:var(--r);cursor:pointer;justify-content:center}
+button:hover{border-color:var(--key)}:focus-visible{outline:3px solid var(--key);outline-offset:3px}
+header button,nav button,.link{background:none;border-color:transparent;color:var(--sub);padding:0 6px}
+header button{margin-left:auto}nav{gap:22px;margin-left:6cqw}nav button{height:10cqh;border-radius:0}nav .active{border-bottom:3px solid}
+main{flex:1;display:flex;flex-direction:column;padding:4cqh 4cqw;gap:4cqh}
+h1,h2,p{margin:0}h1{font-size:30px;font-weight:600;line-height:1.16}h2{font-size:17px;font-weight:600}
+.title p{margin-top:7px;color:var(--sub);font-size:14px}
+.split{display:grid;grid-template-columns:1.55fr 1fr;gap:4cqw;flex:1}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:2.25cqh 18px;align-content:start}
+label,.caption{color:var(--sub);font-size:14px}
+.entry{margin-top:6px;background:var(--field);border:1px solid var(--rule);border-bottom-color:var(--sub);border-radius:var(--r);padding:0 12px;height:6cqh}
+input{color:var(--ink);font:16px "Segoe UI";width:100%;min-width:0;background:none;border:0;padding:0;outline:none!important}
+.entry:focus-within{outline:3px solid var(--key);outline-offset:2px}
+.bad .entry{border-color:var(--err)}small{display:block;font-size:13px;margin-top:4px;color:var(--err)}
+aside{border-left:1px solid var(--rule);padding-left:3cqw}
+.line{margin:9px 0 4cqh;font-weight:600}.file{height:7cqh;border-bottom:1px solid var(--rule);font-size:14px}
+footer{border-top:1px solid var(--rule);height:12cqh;background:var(--field);justify-content:space-between}
+.primary{background:var(--key);color:var(--on);border-color:transparent;height:42px;padding:0 22px}
+.drop{flex:1;display:grid;justify-items:center;align-content:center;gap:22px;border:2px dashed var(--rule);border-radius:var(--r)}
+.drop>svg{width:54px;height:54px}.mail{line-height:1.55;white-space:pre-line}.mail p{margin:2cqh 0 3cqh}
+aside button{margin-top:3cqh}.settings{width:76%;align-self:center;gap:2.5cqh}.pick span{flex:1;color:var(--ink)}.pick button{margin-top:6px;height:6cqh}
+.actions{margin-top:10px}
+.b{font-family:Georgia}.b header{border:0}.b .brand,.b h1,.b h2{font-weight:400}.b .brand{font-size:21px}.b nav{display:none}.b main{padding:1cqh 6cqw;gap:3cqh}.b h1{font-size:36px;color:var(--key)}.b .title{border-bottom:2px solid;padding-bottom:2cqh;display:flex;align-items:baseline;justify-content:space-between}.b .split.review{display:block}.b .form{grid-template-columns:repeat(4,1fr);gap:3cqh 26px}.b label:last-child{grid-column:span 2}.b .entry{border-width:0 0 1px;background:none;padding:0}.b input{font:21px Georgia}.b .review aside{margin-top:5cqh;padding:3cqh 0 0;border:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:24% 1fr;align-items:center;row-gap:2cqh}.b .line{margin:0}.b .review .files{display:flex;justify-content:space-between}.b .review .file{border:0;gap:5px}.b footer{background:none;border-color:var(--ink);margin:0 6cqw;padding:0}.b .settings{width:86%}.b .file,.b label,.b .caption,.b .title p{font-family:"Segoe UI"}
+.c{display:grid;grid-template-columns:21% 1fr;grid-template-rows:1fr auto;font-family:Bahnschrift}.c header{grid-row:span 2;height:auto;flex-direction:column;align-items:stretch;background:var(--field);padding:4cqh 1.6cqw;border-right:1px solid var(--rule)}.c .brand{font-size:16px;gap:6px}.c nav{flex-direction:column;margin:8cqh 0 0;align-items:stretch;gap:12px}.c nav button,.c header button{justify-content:start;height:42px;margin-left:0}.c nav .active{border:0;background:var(--key);color:var(--on)}.c header button{margin-top:auto}.c main{padding:5cqh 3cqw}.c .review{display:block}.c .form{display:flex;flex-direction:column;gap:1.7cqh}.c .form label{display:grid;grid-template-columns:25% 1fr;align-items:center}.c .entry{height:5.6cqh;margin:0}.c small{grid-column:2}.c input,.c .file,.c .title p,.c .line{font:15px Consolas}.c .review aside{border:0;border-top:1px solid var(--rule);margin-top:3cqh;padding:2cqh 0 0;display:flex;justify-content:space-between;align-items:center}.c .review .line{margin:0}.c .review .files{display:flex;gap:16px}.c .review .file{font-size:13px;border:0;gap:4px;height:auto}.c .review h2{display:none}.c footer{background:none;padding:0 3cqw}.c .settings{width:95%}.c .split:not(.review){grid-template-columns:1.3fr 1fr;gap:16px}.c .mail{font:14px/1.5 "Segoe UI"}
+body.shot{padding:0;gap:0}body.all{grid-template-columns:repeat(2,960px)}
+body:not(.all):not(.shot){padding:20px 0} @container (max-width:890px){.c .brand{font-size:14px}.c .review aside{display:grid;grid-template-columns:auto 1fr;gap:8px}.c .review .files{grid-column:span 2}.c .review .line{justify-self:end}.c .review{margin-top:-9px}} </style><body><script>
+const paths=['M4 2h10l6 6v14H4z M14 2v6h6 M8 12h8 M8 16h5','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M5 9l7 7 7-7','M2 5h8l2 3h10v12H2z','M4 6h16 M4 17h16 M8 3v6 M16 14v6','M12 16V3 M6 9l6-6 6 6 M3 15v6h18v-6','M5 12h14 M13 6l6 6-6 6','M5 12l4 4L19 6']
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'
+const btn=(s,c='',go='')=>'<button class="'+c+'" data-go="'+go+'">'+s+'</button>'
+const title=(s,p='')=>'<div class="title"><h1>'+s+'</h1>'+(p?'<p>'+p+'</p>':'')+'</div>'
+const files=d=>'<aside><div class="caption">Папка для документов</div><div class="line">'+icon(3)+'2027-01</div><h2>'+(d?'Созданные файлы':'Будут созданы')+'</h2><div class="files">'+['Invoice_3.pdf','Contract.pdf','Letter_25.01.pdf'].map(f=>'<div class="file">'+icon(d?7:0)+f+'</div>').join('')+'</div>'+(d?btn('Открыть папку'):'')+'</aside>'
+const fields=['Номер инвойса','Дата инвойса','Период с','Период по','Сумма','Валюта','Дата письма банка'].map((f,i)=>'<label class="'+(i?'':'bad')+'">'+f+'<span class="entry"><input aria-label="'+f+'" value="'+['3','15.01.2027','01.01.2027','31.01.2027','5 000,00','EUR','25.01.2027'][i]+'">'+([1,2,3,6].includes(i)?icon(1):i===5?icon(2):'')+'</span>'+(i?'':'<small>Номер уже занят</small>')+'</label>').join('')
+const foot=(a,b)=>'<footer>'+a+b+'</footer>'
+function frame(i,t){
+const views=[
+'<main><div class="drop">'+icon(5)+title('Перетащите PDF от банка')+btn('Выбрать файл','primary',1)+'</div></main>',
+'<main>'+title('Проверьте данные','ACME LIMITED　 /　 PETAR PETROVIC PR')+'<div class="split review"><div class="form">'+fields+'</div>'+files(false)+'</div></main>'+foot(btn('Выбрать другой PDF','link',0),btn('Создать документы '+icon(6),'primary',2)),
+'<main>'+title('Документы готовы','Инвойс № 3　 /　 ACME LIMITED')+'<div class="split"><div class="mail"><h2>Текст письма</h2><p>Poštovani,\n\nu prilogu šaljem fakturu br. 3 za januar 2027.\nIznos fakture je 5.000,00 EUR.\nMolim vas da potvrdite prijem.\n\nSrdačan pozdrav,\nPETAR PETROVIC PR</p>'+btn('Скопировать текст')+'</div>'+files(true)+'</div></main>'+foot('',btn('Новый документ','primary',0)),
+'<main class="settings">'+title('Настройки')+['Шаблон инвойса','Договор','Папка для документов','Подпись PNG'].map((f,k)=>'<label>'+f+'<div class="pick"><span class="entry">C:&#92;Petar&#92;'+['Invoice.docx','Contract.pdf','Documents','Signature.png'][k]+'</span>'+btn(icon(3)+'Обзор')+'</div></label>').join('')+'<div>Тема<div class="actions">'+btn('Светлая',t?'':'primary','light')+btn('Тёмная',t?'primary':'','dark')+'</div></div></main>'+foot('',btn('Готово','primary',1))]
+return '<article class="a '+(t?'dark':'')+'" id="v'+i+t+'"><header><div class="brand">'+icon(0)+'Invoice Creator</div><nav>'+['Загрузка','Проверка','Готово'].map((s,k)=>btn('0'+(k+1)+'　'+s,k===i?'active':'',k)).join('')+'</nav>'+btn(icon(4)+'Настройки','',3)+'</header>'+views[i]+'</article>'}
+const q=location.search.slice(1)
+document.body.className=q==='all'?'all':q?'shot':''
+for(let i=0;i<4;i++)for(let t=0;t<2;t++)if(!q||q==='all'||q===i+''+t)document.body.insertAdjacentHTML('beforeend',frame(i,t))
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.closest('article'),g=b.dataset.go;if(g)document.getElementById('v'+(isNaN(g)?'3'+Number(g==='dark'):g+a.id[2]))?.scrollIntoView({block:'center'})}
+</script></body></html>
+

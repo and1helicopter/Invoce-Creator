@@ -1,0 +1,7 @@
+bin/
+obj/
+publish/
+design/work/
+.vs/
+*.user
+tests/InvoiceCreator.Tests/owner.json

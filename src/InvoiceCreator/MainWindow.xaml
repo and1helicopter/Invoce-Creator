@@ -1,0 +1,959 @@
+<Window x:Class="InvoiceCreator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:InvoiceCreator"
+        Title="Invoice Creator" Width="1120" Height="740" MinWidth="800" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Language="ru-RU" FontFamily="Segoe UI" FontSize="15"
+        Background="{DynamicResource Bg}" Foreground="{DynamicResource Fg}"
+        AllowDrop="True" PreviewDragOver="OnDragOver" PreviewDrop="OnDrop" SizeChanged="OnWindowSizeChanged">
+    <Window.Resources>
+        <CornerRadius x:Key="ControlCornerRadius">10</CornerRadius>
+        <Style x:Key="Focus">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Margin="-4" RadiusX="12" RadiusY="12" StrokeThickness="2" Stroke="{DynamicResource Accent}" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Text" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Title" TargetType="TextBlock" BasedOn="{StaticResource Text}">
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="Subtitle" TargetType="TextBlock" BasedOn="{StaticResource Text}">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="MutedText" TargetType="TextBlock" BasedOn="{StaticResource Text}">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="0,0,0,5" />
+            <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+        </Style>
+        <Style x:Key="Step" TargetType="TextBlock" BasedOn="{StaticResource MutedText}">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Icon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+            <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="17,0" />
+            <Setter Property="MinHeight" Value="38" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="{DynamicResource Surface}" />
+            <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="B" CornerRadius="10" Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.85" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.7" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{DynamicResource Accent}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnAccent}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="23,0" />
+            <Setter Property="MinHeight" Value="42" />
+        </Style>
+        <Style x:Key="FileButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="B" CornerRadius="10" Margin="-8,0,0,0" Padding="8,7" Background="Transparent"><ContentPresenter /></Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Surface}" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Link" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+            <Setter Property="Padding" Value="7,0" />
+        </Style>
+        <Style x:Key="Nav" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}" />
+            <Setter Property="Margin" Value="6,0,6,6" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="B" CornerRadius="10" Padding="2,9" Background="Transparent">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Icon}" FontSize="22" HorizontalAlignment="Center" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding Content}" />
+                                <TextBlock FontSize="12" Margin="0,5,0,0" HorizontalAlignment="Center" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding AutomationProperties.Name}" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Bg}" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True"><Setter Property="Foreground" Value="{DynamicResource Nav}" /></DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="Circle" TargetType="Border">
+            <Setter Property="Width" Value="38" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="CornerRadius" Value="19" />
+            <Setter Property="Margin" Value="0,0,14,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Background" Value="{DynamicResource Surface}" />
+        </Style>
+        <Style x:Key="CircleIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
+            <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Band" TargetType="Border">
+            <Setter Property="Height" Value="8" />
+            <Setter Property="Margin" Value="-32,26,-32,22" />
+            <Setter Property="Background" Value="{DynamicResource Surface}" />
+        </Style>
+        <Style x:Key="Pill" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="B" CornerRadius="16" Padding="14,6" Margin="0,0,4,0" Background="Transparent"><ContentPresenter /></Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource Fg}" /></Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="B" Property="Background" Value="{DynamicResource Surface}" />
+                                <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Height" Value="41" />
+            <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource Fg}" />
+            <Setter Property="Background" Value="{DynamicResource Surface}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="B" CornerRadius="10" BorderThickness="1" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="10,0" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Accent}" />
+                                <Setter TargetName="B" Property="BorderThickness" Value="2" />
+                                <Setter TargetName="PART_ContentHost" Property="Margin" Value="9,0" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Selectable text: a TextBlock cannot be copied from. -->
+        <Style x:Key="CopyText" TargetType="TextBox">
+            <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+            <Setter Property="SelectionBrush" Value="{DynamicResource Accent}" />
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="IsTabStop" Value="False" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="PART_ContentHost" Margin="-2,0" Background="Transparent" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CopyTitle" TargetType="TextBox" BasedOn="{StaticResource CopyText}">
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="CopySubtitle" TargetType="TextBox" BasedOn="{StaticResource CopyText}">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="CopyMuted" TargetType="TextBox" BasedOn="{StaticResource CopyText}">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+        </Style>
+        <Style x:Key="Profile" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="B" CornerRadius="10" Padding="12,10" BorderThickness="1" BorderBrush="Transparent" Background="Transparent">
+                            <ContentPresenter TextElement.FontSize="14">
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock"><Setter Property="TextTrimming" Value="CharacterEllipsis" /></Style>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Surface}" /></Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="B" Property="Background" Value="{DynamicResource Surface}" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ArchiveItem" TargetType="TreeViewItem">
+            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+            <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding Caption}" />
+            <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TreeViewItem">
+                        <StackPanel>
+                            <Border x:Name="B" CornerRadius="10" Padding="6,8" Margin="0,0,0,2" BorderThickness="1"
+                                    BorderBrush="Transparent" Background="Transparent">
+                                <DockPanel>
+                                    <ToggleButton x:Name="Arrow" Width="22" Focusable="False" IsTabStop="False"
+                                                  IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                        <ToggleButton.Template>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <Border Background="Transparent">
+                                                    <TextBlock x:Name="G" Style="{StaticResource Icon}" FontSize="10" Text="&#xE76C;" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True"><Setter TargetName="G" Property="Text" Value="&#xE70D;" /></Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </ToggleButton.Template>
+                                    </ToggleButton>
+                                    <ContentPresenter ContentSource="Header" VerticalAlignment="Center" />
+                                </DockPanel>
+                            </Border>
+                            <ItemsPresenter x:Name="Items" Margin="10,0,0,0" />
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsExpanded" Value="False"><Setter TargetName="Items" Property="Visibility" Value="Collapsed" /></Trigger>
+                            <Trigger Property="HasItems" Value="False"><Setter TargetName="Arrow" Property="Visibility" Value="Collapsed" /></Trigger>
+                            <Trigger SourceName="B" Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Surface}" /></Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="B" Property="Background" Value="{DynamicResource Surface}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="FileRow">
+            <Border Padding="0,7">
+                <DockPanel>
+                    <Border DockPanel.Dock="Left" Style="{StaticResource Circle}"><TextBlock Style="{StaticResource CircleIcon}" Text="&#xE8A5;" /></Border>
+                    <TextBlock Style="{StaticResource Text}" FontSize="14" VerticalAlignment="Center" Text="{Binding}" />
+                </DockPanel>
+            </Border>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type local:DocumentFile}">
+            <Border>
+                <Button Style="{StaticResource FileButton}" Click="OnOpenDocument" AutomationProperties.Name="{Binding Name}" ToolTip="{local:T 'Посмотреть'}">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Left" Style="{StaticResource Circle}"><TextBlock Style="{StaticResource CircleIcon}" Text="&#xE8A5;" /></Border>
+                        <TextBlock Style="{StaticResource Text}" FontSize="14" VerticalAlignment="Center" Text="{Binding Name}" />
+                    </DockPanel>
+                </Button>
+            </Border>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type local:MailFile}">
+            <Button Style="{StaticResource FileButton}" Click="OnOpenLetterFile" AutomationProperties.Name="{Binding Name}" ToolTip="{local:T 'Посмотреть вложение'}">
+                <DockPanel>
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE723;" Margin="0,0,12,0" />
+                    <TextBlock Style="{StaticResource Text}" FontSize="14" Text="{Binding Name}" />
+                </DockPanel>
+            </Button>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type local:Letter}">
+            <Border x:Name="Bubble" MaxWidth="480" Margin="0,10,40,0" Padding="14,10" CornerRadius="4,16,16,16" HorizontalAlignment="Left"
+                    Background="{DynamicResource Surface}">
+                <StackPanel>
+                    <TextBox Style="{StaticResource CopyMuted}" FontSize="12" Margin="0,0,0,5" Text="{Binding Title, Mode=OneWay}" />
+                    <TextBox Style="{StaticResource CopyText}" FontSize="14" TextBlock.LineHeight="20" Text="{Binding Text, Mode=OneWay}" />
+                    <Border x:Name="Translation" Visibility="Collapsed" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,8,0,0" Padding="0,8,0,0">
+                        <TextBox Style="{StaticResource CopyText}" FontSize="14" TextBlock.LineHeight="20" AutomationProperties.Name="{local:T 'Перевод письма'}" />
+                    </Border>
+                    <WrapPanel Margin="0,4,0,0">
+                        <Button Style="{StaticResource Link}" FontSize="12" MinHeight="26" Padding="0" Margin="0,0,16,0" Click="OnTranslate" Tag="{Binding ElementName=Translation}" ToolTip="{local:T 'Текст письма переводит служба MyMemory. Известные имена, адреса почты и номера ей не отправляются.'}" Content="{local:T 'Перевести'}" />
+                        <Button x:Name="Attach" Style="{StaticResource Link}" FontSize="12" MinHeight="26" Padding="0" Visibility="Collapsed" Click="OnAttachLetter" Content="{local:T 'Отнести к приходу'}" />
+                    </WrapPanel>
+                    <ItemsControl ItemsSource="{Binding Files}" Focusable="False" />
+                </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding CanAttach}" Value="True"><Setter TargetName="Attach" Property="Visibility" Value="Visible" /></DataTrigger>
+                <DataTrigger Binding="{Binding Kind}" Value="{x:Static local:LetterKind.Sent}">
+                    <Setter TargetName="Bubble" Property="HorizontalAlignment" Value="Right" />
+                    <Setter TargetName="Bubble" Property="Margin" Value="40,10,0,0" />
+                    <Setter TargetName="Bubble" Property="CornerRadius" Value="16,4,16,16" />
+                    <Setter TargetName="Bubble" Property="Background" Value="{DynamicResource Mine}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type local:NewLetter}">
+            <StackPanel Margin="0,0,0,34">
+                <TextBox Style="{StaticResource CopySubtitle}" Text="{Binding Title, Mode=OneWay}" />
+                <TextBox Style="{StaticResource CopyMuted}" Margin="0,3,0,14" Text="{Binding Info, Mode=OneWay}" />
+                <WrapPanel>
+                    <Button Style="{StaticResource Primary}" Margin="0,0,10,10" Click="OnFillLetter" Content="{local:T 'Заполнить документы'}" />
+                    <Button MinHeight="42" Margin="0,0,0,10" Click="OnOpenLetterFile" Content="{local:T 'Посмотреть бланк'}" />
+                </WrapPanel>
+                <TextBox Style="{StaticResource CopyText}" FontSize="14" TextBlock.LineHeight="21" Margin="0,8,0,0" Text="{Binding Text, Mode=OneWay}" />
+                <Border x:Name="Translation" Visibility="Collapsed" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,8,0,0" Padding="0,8,0,0">
+                    <TextBox Style="{StaticResource CopyText}" FontSize="14" TextBlock.LineHeight="20" AutomationProperties.Name="{local:T 'Перевод письма'}" />
+                </Border>
+                <Button Style="{StaticResource Link}" FontSize="12" MinHeight="26" Padding="0" Margin="0,4,0,0" HorizontalAlignment="Left" Click="OnTranslate" Tag="{Binding ElementName=Translation}" ToolTip="{local:T 'Текст письма переводит служба MyMemory. Известные имена, адреса почты и номера ей не отправляются.'}" Content="{local:T 'Перевести'}" />
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type local:InflowDetails}">
+            <StackPanel Margin="0,0,0,34">
+                <TextBox x:Name="Money" Style="{StaticResource CopyTitle}" Margin="0,0,0,4" Text="{Binding Amount, Mode=OneWay}" />
+                <TextBox Style="{StaticResource CopySubtitle}" Text="{Binding Inflow.Title, Mode=OneWay}" />
+                <TextBox Style="{StaticResource CopyMuted}" Margin="0,3,0,0" Text="{Binding Summary, Mode=OneWay}" />
+                <Border x:Name="Chip" CornerRadius="13" Padding="12,4" Margin="0,10,0,0" HorizontalAlignment="Left" Background="{DynamicResource Surface}">
+                    <TextBlock x:Name="ChipText" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Fg}" Text="{Binding StateText}" />
+                </Border>
+
+                <TextBlock x:Name="ChatTitle" Style="{StaticResource Subtitle}" Margin="0,24,0,0" Text="{local:T 'Переписка с банком'}" />
+                <ItemsControl ItemsSource="{Binding Letters}" Focusable="False" />
+
+                <StackPanel x:Name="ReplyPanel" Margin="0,20,0,0" Loaded="OnReplyLoaded">
+                    <TextBlock Style="{StaticResource Subtitle}" Text="{local:T 'Новое письмо банку'}" />
+                    <TextBox Style="{StaticResource CopyMuted}" Margin="0,6,0,10" TextBlock.LineHeight="21" Text="{Binding Reply.Header, Mode=OneWay}" />
+                    <TextBox x:Name="ReplyText" FontSize="14" Height="Auto" MinHeight="84" MaxHeight="230" Padding="0,8" VerticalContentAlignment="Stretch" AcceptsReturn="True" TextWrapping="Wrap"
+                             AutomationProperties.Name="{local:T 'Текст письма'}" VerticalScrollBarVisibility="Auto" SpellCheck.IsEnabled="False"
+                             Text="{Binding Reply.Text, UpdateSourceTrigger=PropertyChanged, FallbackValue=''}" />
+                    <ItemsControl ItemsSource="{Binding Reply.Files}" Tag="{Binding Reply}" Margin="0,12,0,0" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="0,0,0,8">
+                                    <Button DockPanel.Dock="Right" Margin="10,0,0,0" Click="OnDetach"
+                                            Tag="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Content="{local:T 'Убрать'}" />
+                                    <Button Style="{StaticResource FileButton}" Click="OnOpenDocument" AutomationProperties.Name="{Binding Name}" ToolTip="{local:T 'Посмотреть'}">
+                                        <DockPanel>
+                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE723;" Margin="0,0,12,0" />
+                                            <TextBlock Style="{StaticResource Text}" FontSize="14" Text="{Binding Name}" />
+                                        </DockPanel>
+                                    </Button>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button Style="{StaticResource Primary}" Margin="0,0,10,10" Click="OnSendReply" Content="{local:T 'Отправить'}" />
+                        <Button Margin="0,0,10,10" MinHeight="42" Click="OnAttach" Content="{local:T 'Приложить файл'}" />
+                        <Button Margin="0,0,10,10" MinHeight="42" Click="OnCopy" Content="{local:T 'Скопировать текст'}" />
+                        <Button Style="{StaticResource Link}" Margin="0,0,0,10" Click="OnCancelReply" Content="{local:T 'Сбросить'}" />
+                    </WrapPanel>
+                </StackPanel>
+
+                <Border Style="{StaticResource Band}" />
+                <DockPanel Margin="0,0,0,4">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource Link}" Tag="in" Click="OnAddDocuments" Content="{local:T 'Добавить'}" />
+                    <TextBlock Style="{StaticResource Subtitle}" VerticalAlignment="Center" Text="{local:T 'Пришло из банка'}" />
+                </DockPanel>
+                <ItemsControl ItemsSource="{Binding Incoming}" Focusable="False" />
+
+                <DockPanel Margin="0,24,0,4">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource Link}" Tag="out" Click="OnAddDocuments" Content="{local:T 'Добавить'}" />
+                    <TextBlock Style="{StaticResource Subtitle}" VerticalAlignment="Center" Text="{local:T 'Документы для банка'}" />
+                </DockPanel>
+                <ItemsControl ItemsSource="{Binding Outgoing}" Focusable="False" />
+
+                <WrapPanel Margin="0,20,0,-10">
+                    <Button x:Name="WriteButton" Margin="0,0,10,10" Click="OnStartReply" Content="{local:T 'Написать банку'}" />
+                    <Button Margin="0,0,10,10" Click="OnRefill" Content="{local:T 'Перезаполнить'}" />
+                    <Button Margin="0,0,10,10" Click="OnOpenInflowFolder" Content="{local:T 'Открыть папку'}" />
+                </WrapPanel>
+            </StackPanel>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Reply}" Value="{x:Null}"><Setter TargetName="ReplyPanel" Property="Visibility" Value="Collapsed" /></DataTrigger>
+                <DataTrigger Binding="{Binding Amount}" Value=""><Setter TargetName="Money" Property="Visibility" Value="Collapsed" /></DataTrigger>
+                <DataTrigger Binding="{Binding Inflow.State}" Value=""><Setter TargetName="Chip" Property="Visibility" Value="Collapsed" /></DataTrigger>
+                <DataTrigger Binding="{Binding Inflow.State}" Value="{x:Static local:Archive.Credited}">
+                    <Setter TargetName="Chip" Property="Background" Value="{DynamicResource GreenFill}" /><Setter TargetName="ChipText" Property="Foreground" Value="{DynamicResource GreenText}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Inflow.State}" Value="{x:Static local:Archive.Sent}">
+                    <Setter TargetName="Chip" Property="Background" Value="{DynamicResource Mine}" /><Setter TargetName="ChipText" Property="Foreground" Value="{DynamicResource Accent}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Inflow.NeedsAction}" Value="True"><Setter TargetName="ChipText" Property="Foreground" Value="{DynamicResource Nav}" /></DataTrigger>
+                <DataTrigger Binding="{Binding Letters.Count}" Value="0"><Setter TargetName="ChatTitle" Property="Visibility" Value="Collapsed" /></DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel x:Name="Root">
+        <Border DockPanel.Dock="Left" Width="92" Background="{DynamicResource Surface}">
+            <DockPanel LastChildFill="False">
+                <Border DockPanel.Dock="Top" Width="40" Height="40" CornerRadius="11" Margin="0,20,0,22" Background="{DynamicResource Accent}" ToolTip="Invoice Creator">
+                    <TextBlock Style="{StaticResource CircleIcon}" FontSize="20" Foreground="{DynamicResource OnAccent}" Text="&#xE8A5;" />
+                </Border>
+                <Button x:Name="NavArchive" DockPanel.Dock="Top" Style="{StaticResource Nav}" Click="OnArchive" Content="&#xE715;" AutomationProperties.Name="{local:T 'Приходы'}" />
+                <Button x:Name="NavAccounts" DockPanel.Dock="Top" Style="{StaticResource Nav}" Click="OnAccounts" Content="&#xE8C7;" AutomationProperties.Name="{local:T 'Счета'}" />
+                <Button x:Name="NavSettings" DockPanel.Dock="Bottom" Style="{StaticResource Nav}" Margin="6,0,6,14" Click="OnSettings" Content="&#xE713;" AutomationProperties.Name="{local:T 'Настройки'}" />
+            </DockPanel>
+        </Border>
+
+        <Border x:Name="Banner" DockPanel.Dock="Top" Visibility="Collapsed" Padding="32,10" Background="{DynamicResource Accent}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Margin="16,0,0,0" Click="OnBanner" Content="{local:T 'Открыть'}" />
+                <TextBox x:Name="BannerText" Style="{StaticResource CopyText}" SelectionBrush="{DynamicResource OnAccent}" Foreground="{DynamicResource OnAccent}" FontWeight="SemiBold" VerticalAlignment="Center"
+                           AutomationProperties.LiveSetting="Assertive" />
+            </DockPanel>
+        </Border>
+
+        <Border x:Name="MessageBar" DockPanel.Dock="Top" Visibility="Collapsed" Padding="32,12"
+                Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+            <TextBox x:Name="Message" Style="{StaticResource CopyText}" IsTabStop="True" Foreground="{DynamicResource Error}" FontSize="14"
+                       AutomationProperties.LiveSetting="Assertive" />
+        </Border>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="ViewColumn" Width="*" MinWidth="330" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition x:Name="PreviewColumn" Width="0" />
+            </Grid.ColumnDefinitions>
+            <DockPanel x:Name="ArchiveView">
+                <Border x:Name="ArchiveSidebar" DockPanel.Dock="Left" Width="272" Padding="16,22,16,20" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Top" Style="{StaticResource Primary}" Margin="0,0,0,8" Click="OnCheckMail" Content="{local:T 'Проверить почту'}" />
+                        <Button DockPanel.Dock="Top" Margin="0,0,0,16" Click="OnRestart" Content="{local:T 'Загрузить PDF банка'}" />
+                        <TextBox x:Name="BackupStatus" DockPanel.Dock="Bottom" Style="{StaticResource CopyMuted}" FontSize="13" Margin="6,4,0,0" AutomationProperties.LiveSetting="Polite" />
+                        <TextBox x:Name="MailStatus" DockPanel.Dock="Bottom" Style="{StaticResource CopyMuted}" FontSize="13" Margin="6,10,0,0" AutomationProperties.LiveSetting="Polite" />
+                        <TreeView x:Name="ArchiveTree" Background="Transparent" BorderThickness="0" Padding="0"
+                                  AutomationProperties.Name="{local:T 'Архив по месяцам'}" ItemContainerStyle="{StaticResource ArchiveItem}"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectedItemChanged="OnArchiveSelected">
+                            <TreeView.ItemTemplate>
+                                <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                    <DockPanel>
+                                        <Border x:Name="NodeCircle" Style="{StaticResource Circle}" Width="32" Height="32" Margin="0,0,10,0" Visibility="Collapsed" Background="#7a7788">
+                                            <TextBlock x:Name="NodeIcon" Style="{StaticResource CircleIcon}" FontSize="15" Foreground="White" Text="&#xE8A5;" />
+                                        </Border>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock x:Name="NodeCaption" Text="{Binding Caption}" FontSize="14" TextTrimming="CharacterEllipsis" ToolTip="{Binding Caption}" />
+                                            <TextBlock x:Name="NodeState" Text="{Binding State}" Style="{StaticResource MutedText}" FontSize="12" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <HierarchicalDataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding State}" Value=""><Setter TargetName="NodeState" Property="Visibility" Value="Collapsed" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding IsLeaf}" Value="True"><Setter TargetName="NodeCircle" Property="Visibility" Value="Visible" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding IsLeaf}" Value="False"><Setter TargetName="NodeCaption" Property="FontWeight" Value="SemiBold" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static local:Archive.OthersTitle}"><Setter TargetName="NodeIcon" Property="Text" Value="&#xE715;" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static local:Archive.ToSend}">
+                                            <Setter TargetName="NodeCircle" Property="Background" Value="#d9480f" /><Setter TargetName="NodeIcon" Property="Text" Value="&#xE715;" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static local:Archive.Answered}">
+                                            <Setter TargetName="NodeCircle" Property="Background" Value="#d9480f" /><Setter TargetName="NodeIcon" Property="Text" Value="&#xE8BD;" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static local:Archive.Sent}">
+                                            <Setter TargetName="NodeCircle" Property="Background" Value="#3b57d9" /><Setter TargetName="NodeIcon" Property="Text" Value="&#xE724;" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static local:Archive.Credited}">
+                                            <Setter TargetName="NodeCircle" Property="Background" Value="#078a63" /><Setter TargetName="NodeIcon" Property="Text" Value="&#xE73E;" />
+                                        </DataTrigger>
+                                    </HierarchicalDataTemplate.Triggers>
+                                </HierarchicalDataTemplate>
+                            </TreeView.ItemTemplate>
+                        </TreeView>
+                    </DockPanel>
+                </Border>
+                <ScrollViewer x:Name="DetailsScroll" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="32,22,32,22">
+                        <TextBox x:Name="ArchiveTitle" Style="{StaticResource CopySubtitle}" Foreground="{DynamicResource Muted}" Margin="0,0,0,12" />
+                        <ItemsControl x:Name="ArchiveDetails" Focusable="False" />
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+
+            <Grid x:Name="UploadView" Margin="38,28">
+                <Rectangle RadiusX="16" RadiusY="16" Stroke="{DynamicResource Muted}" StrokeThickness="1.5" StrokeDashArray="4 3" />
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Border Style="{StaticResource Circle}" Width="92" Height="92" CornerRadius="46" Margin="0" HorizontalAlignment="Center"><TextBlock Style="{StaticResource CircleIcon}" FontSize="36" Text="&#xE898;" /></Border>
+                    <TextBlock Style="{StaticResource Title}" Margin="0,18,0,18" Text="{local:T 'Перетащите PDF от банка'}" />
+                    <Button Style="{StaticResource Primary}" HorizontalAlignment="Center" Click="OnPickBankFile" Content="{local:T 'Выбрать файл'}" />
+                </StackPanel>
+            </Grid>
+
+            <DockPanel x:Name="ReviewView">
+                <Border DockPanel.Dock="Bottom" Height="76" Padding="32,0" Background="{DynamicResource Bg}"
+                        BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+                    <DockPanel LastChildFill="False">
+                        <Button Style="{StaticResource Link}" VerticalAlignment="Center" Click="OnPickBankFile" Content="{local:T 'Выбрать другой PDF'}" />
+                        <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" VerticalAlignment="Center" Click="OnCreate" Content="{local:T 'Создать документы'}" />
+                    </DockPanel>
+                </Border>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="38,26">
+                        <TextBlock Style="{StaticResource Title}" Text="{local:T 'Проверьте данные'}" />
+                        <TextBox x:Name="Payer" Style="{StaticResource CopyMuted}" Margin="0,4,0,22" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" /><ColumnDefinition Width="18" /><ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="77" /><ColumnDefinition Width="1.2*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.ColumnSpan="3" Margin="0,0,0,16">
+                                <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ClientPicker}" Content="{local:T 'Заказчик'}" />
+                                <ComboBox x:Name="ClientPicker" FontSize="16" Height="41" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" DisplayMemberPath="Name" SelectionChanged="OnClientChanged" />
+                            </StackPanel>
+                            <StackPanel Grid.Row="1">
+                                <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=Number}" Content="{local:T 'Номер инвойса'}" />
+                                <TextBox x:Name="Number" TextChanged="OnFieldChanged" />
+                                <Label Style="{StaticResource FieldLabel}" Margin="0,16,0,0" Target="{Binding ElementName=PeriodFrom}" Content="{local:T 'Период с'}" />
+                                <DatePicker x:Name="PeriodFrom" Height="41" FontSize="16" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" />
+                                <Label x:Name="AmountLabel" Style="{StaticResource FieldLabel}" Margin="0,16,0,0" Target="{Binding ElementName=Amount}" />
+                                <TextBox x:Name="Amount" />
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="2">
+                                <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=InvoiceDate}" Content="{local:T 'Дата инвойса'}" />
+                                <DatePicker x:Name="InvoiceDate" Height="41" FontSize="16" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" SelectedDateChanged="OnInvoiceDateChanged" />
+                                <Label Style="{StaticResource FieldLabel}" Margin="0,16,0,0" Target="{Binding ElementName=PeriodTo}" Content="{local:T 'Период по'}" />
+                                <DatePicker x:Name="PeriodTo" Height="41" FontSize="16" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" />
+                                <Label Style="{StaticResource FieldLabel}" Margin="0,16,0,0" Target="{Binding ElementName=NoticeDate}" Content="{local:T 'Дата письма банка'}" />
+                                <DatePicker x:Name="NoticeDate" Height="41" FontSize="16" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" />
+                            </StackPanel>
+                            <Rectangle Grid.RowSpan="2" Grid.Column="3" Width="1" Fill="{DynamicResource Line}" />
+                            <StackPanel Grid.RowSpan="2" Grid.Column="4">
+                                <TextBlock Style="{StaticResource MutedText}" Text="{local:T 'Папка для документов'}" />
+                                <DockPanel Margin="0,7,0,22">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE8B7;" Margin="0,0,12,0" />
+                                    <TextBox x:Name="Folder" Style="{StaticResource CopySubtitle}" />
+                                </DockPanel>
+                                <TextBlock Style="{StaticResource Subtitle}" Text="{local:T 'Будут созданы'}" />
+                                <ItemsControl x:Name="PlannedFiles" ItemTemplate="{StaticResource FileRow}" Focusable="False" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+
+            <DockPanel x:Name="AccountsView" Visibility="Collapsed">
+                <Border DockPanel.Dock="Top" Padding="16,10" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+                    <ListBox x:Name="AccountsTab" Background="Transparent" BorderThickness="0" Padding="0" SelectionChanged="OnAccountsTabChanged"
+                             ItemContainerStyle="{StaticResource Pill}" AutomationProperties.Name="{local:T 'Раздел'}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ListBox.ItemsPanel>
+                        <ListBoxItem Content="{local:T 'Счета'}" />
+                        <ListBoxItem Content="Zenmoney" />
+                    </ListBox>
+                </Border>
+                <Grid>
+                <local:ZenmoneyView x:Name="ZenmoneyView" Visibility="Collapsed" />
+                <DockPanel x:Name="AccountsContent">
+                <Border x:Name="AccountsSidebar" DockPanel.Dock="Left" Width="272" Padding="16,22,16,20" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+                  <DockPanel>
+                    <StackPanel x:Name="TotalPanel" DockPanel.Dock="Top" Margin="12,0,0,20" Visibility="Collapsed">
+                        <TextBlock Style="{StaticResource MutedText}" FontSize="13" Text="{local:T 'Всего на счетах'}" />
+                        <TextBox x:Name="TotalSum" Style="{StaticResource CopySubtitle}" FontSize="22" Margin="0,3,0,0" />
+                        <TextBox x:Name="TotalRate" Style="{StaticResource CopyMuted}" FontSize="12" Margin="0,4,0,0" />
+                        <ListBox x:Name="TotalCurrency" Margin="-4,10,0,0" Background="Transparent" BorderThickness="0" Padding="0" SelectedIndex="0" SelectionChanged="OnTotalCurrencyChanged"
+                                 ItemContainerStyle="{StaticResource Pill}" AutomationProperties.Name="{local:T 'Валюта общей суммы'}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ListBox.ItemsPanel>
+                            <ListBoxItem Content="EUR" />
+                            <ListBoxItem Content="RSD" />
+                        </ListBox>
+                    </StackPanel>
+                    <Button DockPanel.Dock="Bottom" Margin="0,10,0,0" Click="OnImportStatement" Content="{local:T 'Загрузить выписку'}" ToolTip="{local:T 'Выписка личного счёта (PDF)'}" />
+                    <ListBox x:Name="AccountList" Background="Transparent" BorderThickness="0" Padding="0" ItemContainerStyle="{StaticResource Profile}"
+                             AutomationProperties.Name="{local:T 'Счета'}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="OnAccountChanged">
+                        <ListBox.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate><TextBlock Style="{StaticResource MutedText}" FontWeight="SemiBold" Margin="12,6,0,6" Text="{Binding Name}" /></DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </ListBox.GroupStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <Border Style="{StaticResource Circle}" Margin="0,0,12,0" Background="#3b57d9">
+                                        <TextBlock Foreground="White" FontWeight="SemiBold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Last.Currency}" />
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding BalanceText}" />
+                                        <TextBlock Style="{StaticResource MutedText}" FontSize="12" Text="{Binding TypeText}" />
+                                        <TextBlock Style="{StaticResource MutedText}" TextWrapping="NoWrap" FontSize="12" FontWeight="Normal" Text="{Binding Number}" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                  </DockPanel>
+                </Border>
+                <ScrollViewer x:Name="AccountScroll" VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="32,22,32,22">
+                        <TextBlock x:Name="NoAccounts" Style="{StaticResource MutedText}" Visibility="Collapsed" Text="{local:T 'Выписок пока нет. Они появятся после проверки почты или загрузки выписки личного счёта.'}" />
+                        <StackPanel x:Name="AccountDetails" Visibility="Collapsed">
+                            <StackPanel.Resources>
+                                <DataTemplate DataType="{x:Type local:AccountRow}">
+                                    <DockPanel Margin="0,8">
+                                        <Border x:Name="Kind" Style="{StaticResource Circle}" VerticalAlignment="Top" Background="#0b7da3">
+                                            <TextBlock x:Name="KindIcon" Style="{StaticResource CircleIcon}" Foreground="White" Text="&#xE72A;" />
+                                        </Border>
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource Link}" Margin="4,0,-7,0" VerticalAlignment="Top" MinHeight="22" Click="OnOpenStatement"
+                                                ToolTip="{local:T 'Посмотреть выписку'}" AutomationProperties.Name="{local:T 'Посмотреть выписку'}">
+                                            <TextBlock Style="{StaticResource Icon}" Foreground="{DynamicResource Muted}" Text="&#xE8A5;" />
+                                        </Button>
+                                        <TextBox x:Name="Sum" DockPanel.Dock="Right" Style="{StaticResource CopyText}" FontSize="16" TextWrapping="NoWrap" Margin="14,0,0,0" VerticalAlignment="Top" Text="{Binding Amount, Mode=OneWay}" />
+                                        <StackPanel>
+                                            <TextBox x:Name="Party" Style="{StaticResource CopyText}" Text="{Binding Operation.Counterparty, Mode=OneWay}" />
+                                            <TextBlock Style="{StaticResource MutedText}" FontSize="13" Margin="0,2,0,0" Text="{Binding KindText}" />
+                                            <TextBox Style="{StaticResource CopyMuted}" FontSize="13" Margin="0,1,0,0" Text="{Binding Operation.Purpose, Mode=OneWay}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Operation.Counterparty}" Value=""><Setter TargetName="Party" Property="Visibility" Value="Collapsed" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding IsIncome}" Value="True"><Setter TargetName="Sum" Property="Foreground" Value="{DynamicResource GreenText}" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static local:OperationKind.Income}">
+                                            <Setter TargetName="Kind" Property="Background" Value="#078a63" /><Setter TargetName="KindIcon" Property="Text" Value="&#xE896;" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static local:OperationKind.Exchange}">
+                                            <Setter TargetName="Kind" Property="Background" Value="#3b57d9" /><Setter TargetName="KindIcon" Property="Text" Value="&#xE8AB;" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static local:OperationKind.Tax}">
+                                            <Setter TargetName="Kind" Property="Background" Value="#7a5fd6" /><Setter TargetName="KindIcon" Property="Text" Value="&#xE825;" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static local:OperationKind.Fee}">
+                                            <Setter TargetName="Kind" Property="Background" Value="#7a7788" /><Setter TargetName="KindIcon" Property="Text" Value="&#xE8EF;" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static local:OperationKind.Cash}">
+                                            <Setter TargetName="Kind" Property="Background" Value="#d9480f" /><Setter TargetName="KindIcon" Property="Text" Value="&#xE8C7;" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </StackPanel.Resources>
+                            <TextBox Style="{StaticResource CopyTitle}" Text="{Binding BalanceText, Mode=OneWay}" />
+                            <DockPanel Margin="0,4,0,0">
+                                <Button DockPanel.Dock="Right" Style="{StaticResource Link}" VerticalAlignment="Bottom" MinHeight="24" Margin="10,0,-7,0" Click="OnOpenStatements" Content="{local:T 'Открыть папку'}" ToolTip="{local:T 'Здесь лежат выписки и файл zenmoney.json для выгрузки'}" />
+                                <TextBox Style="{StaticResource CopyMuted}" Text="{Binding Info, Mode=OneWay}" />
+                            </DockPanel>
+                            <TextBox FontSize="14" Margin="0,8,0,0" Foreground="{DynamicResource Error}" Text="{Binding Gaps, Mode=OneWay}">
+                                <TextBox.Style>
+                                    <Style TargetType="TextBox" BasedOn="{StaticResource CopyText}">
+                                        <Style.Triggers><DataTrigger Binding="{Binding Gaps}" Value=""><Setter Property="Visibility" Value="Collapsed" /></DataTrigger></Style.Triggers>
+                                    </Style>
+                                </TextBox.Style>
+                            </TextBox>
+                            <local:BalanceChart x:Name="Chart" Height="250" Margin="0,18,0,0" AutomationProperties.Name="{local:T 'График остатка'}"
+                                                Stroke="{DynamicResource Green}" Fill="{DynamicResource GreenFill}" Line="{DynamicResource Line}"
+                                                Muted="{DynamicResource Muted}" Text="{DynamicResource Fg}" Back="{DynamicResource Bg}" />
+                            <ListBox x:Name="PeriodPicker" Margin="0,12,0,0" Background="Transparent" BorderThickness="0" Padding="0" SelectedIndex="1" SelectionChanged="OnPeriodChanged"
+                                     ItemContainerStyle="{StaticResource Pill}" AutomationProperties.Name="{local:T 'Период'}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ListBox.ItemsPanel>
+                                <ListBoxItem Content="{local:T 'Месяц'}" />
+                                <ListBoxItem Content="{local:T '3 месяца'}" />
+                                <ListBoxItem Content="{local:T 'Год'}" />
+                                <ListBoxItem Content="{local:T 'Всё время'}" />
+                            </ListBox>
+                            <UniformGrid Columns="2" Margin="0,16,0,0">
+                                <Border CornerRadius="14" BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="16,12" Margin="0,0,6,0">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource MutedText}" FontSize="13" Text="{local:T 'Пришло'}" />
+                                        <TextBox x:Name="AccountIncome" Style="{StaticResource CopySubtitle}" Margin="0,3,0,0" Foreground="{DynamicResource GreenText}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border CornerRadius="14" BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="16,12" Margin="6,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource MutedText}" FontSize="13" Text="{local:T 'Ушло'}" />
+                                        <TextBox x:Name="AccountExpense" Style="{StaticResource CopySubtitle}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+                            <Border Style="{StaticResource Band}" />
+                            <TextBlock Style="{StaticResource Subtitle}" Text="{local:T 'История операций'}" />
+                            <ItemsControl x:Name="AccountHistory" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,18,0,0">
+                                            <TextBlock Style="{StaticResource MutedText}" FontWeight="SemiBold" Margin="0,0,0,4" Text="{Binding Title}" />
+                                            <ItemsControl ItemsSource="{Binding Rows}" Focusable="False" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+                </DockPanel>
+                </Grid>
+            </DockPanel>
+
+            <GridSplitter x:Name="PreviewSplitter" Grid.Column="1" Width="6" Visibility="Collapsed" HorizontalAlignment="Center" ResizeBehavior="PreviousAndNext"
+                          Background="{DynamicResource Line}" AutomationProperties.Name="{local:T 'Ширина документа'}" />
+            <DockPanel x:Name="PreviewView" Grid.Column="2" Visibility="Collapsed">
+                <Border DockPanel.Dock="Top" Padding="16,12,16,4" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+                    <StackPanel>
+                        <TextBox x:Name="PreviewTitle" Style="{StaticResource CopySubtitle}" FontSize="14" Margin="0,0,0,10" />
+                        <WrapPanel>
+                            <Button Margin="0,0,8,8" Click="OnPreviewClose" Content="{local:T 'Закрыть'}" />
+                            <Button Margin="0,0,8,8" Padding="13,0" Click="OnZoomOut" Content="−" ToolTip="{local:T 'Уменьшить'}" AutomationProperties.Name="{local:T 'Уменьшить'}" />
+                            <Button Margin="0,0,8,8" Padding="13,0" Click="OnZoomIn" Content="+" ToolTip="{local:T 'Увеличить'}" AutomationProperties.Name="{local:T 'Увеличить'}" />
+                            <Button Margin="0,0,8,8" Click="OnPreviewSave" Content="{local:T 'Сохранить как'}" />
+                            <Button x:Name="PreviewOpen" Margin="0,0,0,8" Click="OnPreviewOpen" Content="{local:T 'Открыть в программе'}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+                <ScrollViewer x:Name="PreviewScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" SizeChanged="OnPreviewSizeChanged">
+                    <ItemsControl x:Name="PreviewPages" Margin="16,16,16,0" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="White" BorderBrush="{DynamicResource Line}" BorderThickness="1" Margin="0,0,0,16">
+                                    <Image Source="{Binding}" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="{local:T 'Страница документа'}" />
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+
+            <DockPanel x:Name="SettingsView">
+                <Border DockPanel.Dock="Bottom" Height="76" Padding="32,0" Background="{DynamicResource Bg}"
+                        BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource Primary}" Click="OnSaveSettings" Content="{local:T 'Сохранить'}" />
+                        <Button Style="{StaticResource Link}" Margin="12,0,0,0" Click="OnCancelSettings" Content="{local:T 'Отмена'}" />
+                    </StackPanel>
+                </Border>
+                <Border DockPanel.Dock="Left" Width="232" Padding="20,22,20,20" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+                    <DockPanel>
+                        <Label DockPanel.Dock="Top" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=BankPicker}" Content="{local:T 'Банк'}" />
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="13,0" Click="OnAddBank" Content="+" ToolTip="{local:T 'Добавить банк'}" AutomationProperties.Name="{local:T 'Добавить банк'}" />
+                            <ComboBox x:Name="BankPicker" FontSize="14" Height="38" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" DisplayMemberPath="Name" SelectionChanged="OnBankChanged" />
+                        </DockPanel>
+                        <ListBox x:Name="AccountKind" DockPanel.Dock="Top" Margin="-4,0,0,10" Background="Transparent" BorderThickness="0" Padding="0" SelectedIndex="0" SelectionChanged="OnAccountKindChanged"
+                                 ItemContainerStyle="{StaticResource Pill}" AutomationProperties.Name="{local:T 'Счёт банка'}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ListBox.ItemsPanel>
+                            <ListBoxItem Content="{local:T 'Бизнес'}" />
+                            <ListBoxItem Content="{local:T 'Личный'}" />
+                        </ListBox>
+                        <StackPanel DockPanel.Dock="Bottom">
+                            <TextBlock Style="{StaticResource MutedText}" Margin="0,0,0,6" Text="{local:T 'Тема'}" />
+                            <UniformGrid Columns="2">
+                                <Button x:Name="LightButton" Padding="4,0" Margin="0,0,4,0" Click="OnLight" Content="{local:T 'Светлая'}" />
+                                <Button x:Name="DarkButton" Padding="4,0" Margin="4,0,0,0" Click="OnDark" Content="{local:T 'Тёмная'}" />
+                            </UniformGrid>
+                            <Label Style="{StaticResource FieldLabel}" Margin="0,12,0,0" Target="{Binding ElementName=LanguagePicker}">Язык / Language</Label>
+                            <ComboBox x:Name="LanguagePicker" FontSize="14" Height="38" HorizontalAlignment="Stretch" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}"
+                                      DisplayMemberPath="Name" SelectedValuePath="Code" />
+                        </StackPanel>
+                        <DockPanel x:Name="ClientPanel">
+                            <Label DockPanel.Dock="Top" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ClientList}" Content="{local:T 'Заказчики'}" />
+                            <Button DockPanel.Dock="Bottom" Margin="0,10,0,24" Click="OnAddClient" Content="{local:T 'Добавить'}" />
+                            <ListBox x:Name="ClientList" DisplayMemberPath="Name" Background="Transparent" BorderThickness="0" Padding="0"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemContainerStyle="{StaticResource Profile}" />
+                        </DockPanel>
+                    </DockPanel>
+                </Border>
+                <ScrollViewer x:Name="ProfileScroll" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="32,22,32,22">
+                    <DockPanel Margin="0,0,0,14">
+                        <Button DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Bottom" Click="OnRemoveBank" Content="{local:T 'Удалить банк'}" />
+                        <StackPanel>
+                            <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=BankName}" Content="{local:T 'Название банка'}" />
+                            <TextBox x:Name="BankName" FontSize="14" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" LostFocus="OnBankRenamed" />
+                        </StackPanel>
+                    </DockPanel>
+                    <StackPanel x:Name="PersonalEditor" Visibility="Collapsed">
+                        <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=PersonalFolder}" Content="{local:T 'Папка выписок личного счёта'}" />
+                        <DockPanel Margin="0,0,0,6">
+                            <Button DockPanel.Dock="Right" Margin="10,0,0,0" Tag="{Binding ElementName=PersonalFolder}" Click="OnBrowse" Content="{local:T 'Обзор'}" />
+                            <TextBox x:Name="PersonalFolder" FontSize="14" Text="{Binding PersonalFolder, UpdateSourceTrigger=PropertyChanged}" />
+                        </DockPanel>
+                        <TextBox x:Name="PersonalDefault" Style="{StaticResource CopyMuted}" FontSize="13" />
+                        <TextBlock Style="{StaticResource MutedText}" Margin="0,12,0,0" Text="{local:T 'Выписки загружаются на экране «Счета». Приходы личного счёта берутся из них.'}" />
+                    </StackPanel>
+                    <StackPanel x:Name="ClientEditor" DataContext="{Binding SelectedItem, ElementName=ClientList}">
+                        <DockPanel Margin="0,0,0,14">
+                            <Button DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center" Click="OnRemoveClient" Content="{local:T 'Удалить профиль'}" />
+                            <TextBlock Style="{StaticResource Title}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
+                        </DockPanel>
+                                <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ClientName}" Content="{local:T 'Название, как в письме банка'}" />
+                        <Border Margin="0,0,0,12"><TextBox x:Name="ClientName" FontSize="14" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" /></Border>
+                                <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=OutputRoot}" Content="{local:T 'Где хранить документы'}" />
+                                <DockPanel Margin="0,0,0,12">
+                                    <Button DockPanel.Dock="Right" Margin="10,0,0,0" Tag="{Binding ElementName=OutputRoot}" Click="OnBrowse" Content="{local:T 'Обзор'}" />
+                                    <TextBox x:Name="OutputRoot" FontSize="14" Text="{Binding OutputRoot, UpdateSourceTrigger=PropertyChanged}" />
+                                </DockPanel>
+                                <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=TemplatePath}" Content="{local:T 'Шаблон инвойса'}" />
+                                <DockPanel Margin="0,0,0,12">
+                                    <Button DockPanel.Dock="Right" Margin="10,0,0,0" Tag="{Binding ElementName=TemplatePath}" Click="OnBrowse" Content="{local:T 'Обзор'}" />
+                                    <TextBox x:Name="TemplatePath" FontSize="14" Text="{Binding TemplatePath, UpdateSourceTrigger=PropertyChanged}" />
+                                </DockPanel>
+                                <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ContractPath}" Content="{local:T 'Договор'}" />
+                                <DockPanel Margin="0,0,0,12">
+                                    <Button DockPanel.Dock="Right" Margin="10,0,0,0" Tag="{Binding ElementName=ContractPath}" Click="OnBrowse" Content="{local:T 'Обзор'}" />
+                                    <TextBox x:Name="ContractPath" FontSize="14" Text="{Binding ContractPath, UpdateSourceTrigger=PropertyChanged}" />
+                                </DockPanel>
+                        <TextBlock Style="{StaticResource MutedText}" Margin="0,0,0,5" Text="{local:T 'Допсоглашения'}" />
+                        <ItemsControl ItemsSource="{Binding Annexes}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,0,0,8">
+                                        <Button DockPanel.Dock="Right" Margin="10,0,0,0" Click="OnRemoveAnnex" Content="{local:T 'Убрать'}" />
+                                        <TextBlock Style="{StaticResource Text}" FontSize="14" VerticalAlignment="Center" Text="{Binding}" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button HorizontalAlignment="Left" Margin="0,0,0,16" Click="OnAddAnnex" Content="{local:T 'Добавить допсоглашение'}" />
+                                <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=NoticeSignaturePicker}" Content="{local:T 'Подпись на бланке банка'}" />
+                                <DockPanel Margin="0,0,0,12">
+                                    <Button DockPanel.Dock="Right" Margin="10,0,0,0" VerticalAlignment="Center" Tag="{Binding ElementName=NoticeSignaturePicker}" Click="OnAddSignature" Content="{local:T 'Добавить'}" />
+                                    <Border DockPanel.Dock="Right" Width="110" Height="62" Margin="10,0,0,0" Padding="6" CornerRadius="10"
+                                            Background="White" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+                                        <Image x:Name="NoticeSignaturePreview" AutomationProperties.Name="{local:T 'Подпись на бланке банка'}" />
+                                    </Border>
+                                    <ComboBox x:Name="NoticeSignaturePicker" FontSize="14" Height="41" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}"
+                                              DisplayMemberPath="Name" SelectedValuePath="Path" SelectedValue="{Binding NoticeSignaturePath}"
+                                              Tag="{Binding ElementName=NoticeSignaturePreview}" SelectionChanged="OnSignatureChanged" />
+                                </DockPanel>
+                                <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=SignaturePicker}" Content="{local:T 'Подпись на инвойсе'}" />
+                                <DockPanel Margin="0,0,0,12">
+                                    <Button DockPanel.Dock="Right" Margin="10,0,0,0" VerticalAlignment="Center" Tag="{Binding ElementName=SignaturePicker}" Click="OnAddSignature" Content="{local:T 'Добавить'}" />
+                                    <Border DockPanel.Dock="Right" Width="110" Height="62" Margin="10,0,0,0" Padding="6" CornerRadius="10"
+                                            Background="White" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+                                        <Image x:Name="SignaturePreview" AutomationProperties.Name="{local:T 'Подпись на инвойсе'}" />
+                                    </Border>
+                                    <ComboBox x:Name="SignaturePicker" FontSize="14" Height="41" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}"
+                                              DisplayMemberPath="Name" SelectedValuePath="Path" SelectedValue="{Binding SignaturePath}"
+                                              Tag="{Binding ElementName=SignaturePreview}" SelectionChanged="OnSignatureChanged" />
+                                </DockPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130" /><ColumnDefinition Width="18" /><ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ServiceCode}">Šifra osnova</Label>
+                                <TextBox x:Name="ServiceCode" FontSize="14" Text="{Binding ServiceCode, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ServiceName}">Opis transakcije</Label>
+                                <TextBox x:Name="ServiceName" FontSize="14" Text="{Binding ServiceName, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource Subtitle}" Margin="0,30,0,12" Text="{local:T 'Почта'}" />
+                        <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=MailboxAddress}" Content="{local:T 'Ваш ящик Gmail'}" />
+                        <TextBox x:Name="MailboxAddress" FontSize="14" Text="{Binding Mailbox, UpdateSourceTrigger=PropertyChanged}" TextChanged="OnMailboxChanged" />
+                        <StackPanel x:Name="GoogleSteps" Margin="0,14,0,0">
+                            <TextBlock Style="{StaticResource Text}" FontWeight="SemiBold" FontSize="14" Text="{local:T 'Доступ к Gmail настраивается один раз'}" />
+                            <TextBlock Style="{StaticResource Text}" FontSize="14" Margin="0,8,0,8" Text="{local:T '1. Войдите в тот же аккаунт Google, что и почта. Выберите тип Desktop app, нажмите Continue и Download JSON.'}" />
+                            <Button HorizontalAlignment="Left" Tag="https://console.cloud.google.com/auth/overview/personal" Click="OnGoogleLink" Content="{local:T 'Создать доступ'}" />
+                            <TextBlock Style="{StaticResource Text}" FontSize="14" Margin="0,12,0,8" Text="{local:T '2. Включите Gmail API в том же проекте.'}" />
+                            <Button HorizontalAlignment="Left" Tag="https://console.cloud.google.com/apis/enableflow;apiid=gmail.googleapis.com" Click="OnGoogleLink" Content="{local:T 'Включить Gmail API'}" />
+                            <TextBlock Style="{StaticResource Text}" FontSize="14" Margin="0,12,0,0" Text="{local:T '3. Выберите скачанный файл и войдите в свою почту.'}" />
+                        </StackPanel>
+                        <WrapPanel Margin="0,12,0,4">
+                            <Button x:Name="ConnectButton" Margin="0,0,12,8" Click="OnConnectMail" />
+                            <Button x:Name="DisconnectButton" Margin="0,0,12,8" Click="OnDisconnectMail" Content="{local:T 'Отключить'}" />
+                            <TextBox x:Name="MailboxState" Style="{StaticResource CopyMuted}" VerticalAlignment="Center" Margin="0,0,0,8" />
+                        </WrapPanel>
+                        <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=NoticeFrom}" Content="{local:T 'Откуда приходят уведомления о приходе (через запятую)'}" />
+                        <Border Margin="0,0,0,12"><TextBox x:Name="NoticeFrom" FontSize="14" Text="{Binding NoticeFrom, UpdateSourceTrigger=PropertyChanged}" /></Border>
+                        <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=StatementFrom}" Content="{local:T 'Откуда приходят выписки по счёту'}" />
+                        <Border Margin="0,0,0,12"><TextBox x:Name="StatementFrom" FontSize="14" Text="{Binding StatementFrom, UpdateSourceTrigger=PropertyChanged}" /></Border>
+                        <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=SendTo}" Content="{local:T 'Куда отправлять документы'}" />
+                        <Border Margin="0,0,0,12"><TextBox x:Name="SendTo" FontSize="14" Text="{Binding SendTo, UpdateSourceTrigger=PropertyChanged}" /></Border>
+                        <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=SendCc}" Content="{local:T 'Копия'}" />
+                        <Border Margin="0,0,0,12"><TextBox x:Name="SendCc" FontSize="14" Text="{Binding SendCc, UpdateSourceTrigger=PropertyChanged}" /></Border>
+                        <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=MailLabel}" Content="{local:T 'Папка в Gmail, куда складывать письма банка и ваши ответы'}" />
+                        <Border Margin="0,0,0,12"><TextBox x:Name="MailLabel" FontSize="14" Text="{Binding MailLabel, UpdateSourceTrigger=PropertyChanged}" /></Border>
+                        <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=LetterSubject}" Content="{local:T 'Тема письма'}" />
+                        <Border Margin="0,0,0,12"><TextBox x:Name="LetterSubject" FontSize="14" Text="{Binding LetterSubject, UpdateSourceTrigger=PropertyChanged}" /></Border>
+                        <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=LetterText}" Content="{local:T 'Текст письма (пусто: стандартный)'}" />
+                        <TextBox x:Name="LetterText" FontSize="14" Height="120" Padding="0,8" VerticalContentAlignment="Stretch" AcceptsReturn="True" TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto" SpellCheck.IsEnabled="False" Text="{Binding LetterText, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+
+                    <StackPanel x:Name="OwnerPanel">
+                        <TextBlock Style="{StaticResource Subtitle}" Margin="0,30,0,12" Text="{local:T 'Ваши данные'}" />
+                        <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=OwnerName}" Content="{local:T 'Имя и фамилия, как в подписи письма'}" />
+                        <TextBox x:Name="OwnerName" FontSize="14" Margin="0,0,0,12" Text="{Binding OwnerName, UpdateSourceTrigger=PropertyChanged}" />
+                        <Label Style="{StaticResource FieldLabel}" Target="{Binding ElementName=CompanyName}" Content="{local:T 'Название фирмы: идёт в письмо и в имя файла бланка'}" />
+                        <TextBox x:Name="CompanyName" FontSize="14" Text="{Binding Company, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+
+                    <TextBlock Style="{StaticResource Subtitle}" Margin="0,30,0,4" Text="{local:T 'Копии документов всех заказчиков'}" />
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,0,0,10" Text="{local:T 'Например, папка Google Drive или внешний диск. Программа копирует туда новые и изменённые файлы и ничего там не удаляет.'}" />
+                    <ItemsControl x:Name="BackupList" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="0,0,0,8">
+                                    <Button DockPanel.Dock="Right" Margin="10,0,0,0" Click="OnRemoveBackup" Content="{local:T 'Убрать'}" />
+                                    <TextBlock Style="{StaticResource Text}" FontSize="14" VerticalAlignment="Center" Text="{Binding}" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button HorizontalAlignment="Left" Click="OnAddBackup" Content="{local:T 'Добавить папку'}" />
+
+                    <StackPanel x:Name="ZenSettings">
+                        <TextBlock Style="{StaticResource Subtitle}" Margin="0,30,0,4" Text="Zenmoney" />
+                        <StackPanel x:Name="TokenPanel">
+                            <TextBlock Style="{StaticResource MutedText}" Margin="0,0,0,8" Text="{local:T 'Получите токен на zerro.app, войдя в свой Zenmoney, и вставьте его сюда. Токен открывает доступ ко всем данным Zenmoney; здесь он хранится зашифрованным.'}" />
+                            <Button HorizontalAlignment="Left" Margin="0,0,0,8" Tag="https://zerro.app/token" Click="OnGoogleLink" Content="{local:T 'Получить токен'}" />
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Margin="10,0,0,0" Click="OnConnectZenmoney" Content="{local:T 'Подключить'}" />
+                                <PasswordBox x:Name="ZenToken" Height="38" VerticalContentAlignment="Center" AutomationProperties.Name="{local:T 'Токен'}" />
+                            </DockPanel>
+                        </StackPanel>
+                        <Button x:Name="ZenDisconnect" HorizontalAlignment="Left" Visibility="Collapsed" Click="OnDisconnectZenmoney" Content="{local:T 'Отключить'}" />
+                        <TextBox x:Name="ZenStatus" Style="{StaticResource CopyMuted}" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</Window>
