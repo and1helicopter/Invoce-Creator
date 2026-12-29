@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Одна версия для Windows и Android: major.minor.build.revision. -->
+    <Version>0.1.0.1</Version>
+  </PropertyGroup>
+</Project>

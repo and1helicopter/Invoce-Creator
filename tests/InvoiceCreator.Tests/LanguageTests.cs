@@ -15,7 +15,8 @@ public class LanguageCollection;
 [Collection("Language")]
 public class LanguageTests
 {
-    static string Source([CallerFilePath] string path = "") => Path.Combine(Path.GetDirectoryName(path)!, "..", "..", "src", "InvoiceCreator");
+    static IEnumerable<string> Sources(string pattern, [CallerFilePath] string path = "") => new[] { "InvoiceCreator", "InvoiceCreator.Core", "InvoiceCreator.Android" }
+        .SelectMany(project => Directory.GetFiles(Path.Combine(Path.GetDirectoryName(path)!, "..", "..", "src", project), pattern));
 
     /// <summary>Каждый русский текст в исходниках обёрнут, а каждый файл языка переводит их все и не содержит лишнего.</summary>
     [Fact]
@@ -24,7 +25,7 @@ public class LanguageTests
         List<string> missing = [];
         HashSet<string> used = [];
         void Check(string key) => used.Add(key.Replace("\\n", "\n").Replace("\\\"", "\"").Replace(@"\\", @"\"));
-        foreach (var file in Directory.GetFiles(Source(), "*.cs").Where(f => Path.GetFileName(f) != "L.cs"))
+        foreach (var file in Sources("*.cs").Where(f => Path.GetFileName(f) != "L.cs"))
             foreach (var line in File.ReadAllLines(file).Where(l => !l.TrimStart().StartsWith("//")).Select(l => l.Replace("'\"'", "' '")))
                 for (var i = line.IndexOf('"'); i >= 0; i = i < line.Length ? line.IndexOf('"', i) : -1)
                 {
@@ -35,7 +36,7 @@ public class LanguageTests
                     if (!line.Contains("const string") && !before.EndsWith("L.T(") && !before.EndsWith("L.F($")) missing.Add("не обёрнут: " + key);
                     Check(key);
                 }
-        var xaml = string.Concat(Directory.GetFiles(Source(), "*.xaml").Where(f => Path.GetFileName(f) != "App.xaml").Select(File.ReadAllText));
+        var xaml = string.Concat(Sources("*.xaml").Where(f => Path.GetFileName(f) != "App.xaml").Select(File.ReadAllText));
         foreach (Match m in Regex.Matches(xaml, "local:T '([^']*)'")) Check(m.Groups[1].Value);
         missing.AddRange(Regex.Matches(Regex.Replace(xaml, "local:T '[^']*'|Язык / Language", ""), "[А-Яа-яЁё ]{3,}").Select(m => m.Value).Where(v => v.Trim() != ""));
         Assert.Empty(missing);

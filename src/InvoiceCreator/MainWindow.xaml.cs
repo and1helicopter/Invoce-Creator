@@ -40,13 +40,15 @@ public partial class MainWindow : Window
     ObservableCollection<Signature> signatures = [];
     FrameworkElement previousView;
 
-    public MainWindow(Settings settings, Func<string, IMailbox>? openMailbox = null)
+    public MainWindow(Settings settings, Func<string, IMailbox>? openMailbox = null, Func<bool, Task<Drive?>>? openDrive = null)
     {
         this.settings = settings;
+        this.openDrive = openDrive;
         this.openMailbox = openMailbox ?? (address => new GmailBox(GmailBox.DefaultFolder, address));
         L.Use(settings.Language);
         Documents.Use(settings);
         InitializeComponent();
+        VersionText.Text = L.F($"Версия {typeof(MainWindow).Assembly.GetName().Version}");
         Language = XmlLanguage.GetLanguage(L.Culture.Name);
         LanguagePicker.ItemsSource = L.Languages;
         previousView = ArchiveView;
@@ -70,7 +72,7 @@ public partial class MainWindow : Window
     /// <summary>Тексты разметки читаются при создании окна, поэтому смена языка открывает новое.</summary>
     void Reopen()
     {
-        reopened = new MainWindow(settings, openMailbox) { WindowStartupLocation = WindowStartupLocation.Manual, Left = Left, Top = Top,
+        reopened = new MainWindow(settings, openMailbox, openDrive) { WindowStartupLocation = WindowStartupLocation.Manual, Left = Left, Top = Top,
             Width = Width, Height = Height, WindowState = WindowState, ShowActivated = ShowActivated, ShowInTaskbar = ShowInTaskbar };
         reopened.Show();
         if (Application.Current != null) Application.Current.MainWindow = reopened;
@@ -189,20 +191,7 @@ public partial class MainWindow : Window
             warnings.Add(L.T("Даты и сумма взяты из письма банка. Если раньше вы меняли их вручную, исправьте снова."));
         if (refill is { Number: not "" } && notice.InvoiceNumber is { } bankNumber && bankNumber != refill.Number)
             warnings.Add(L.F($"В письме банка инвойс № {bankNumber}, а в архиве № {refill.Number}. Проверьте номер."));
-        if (notice.InvoiceNumber is null || notice.InvoiceDate is null)
-            warnings.Add(L.T("Банк не указал номер или дату инвойса. Проверьте их вручную."));
-        if (ClientPicker.SelectedItem is not Client client)
-            warnings.Add(L.T("Плательщик не найден среди заказчиков. Выберите заказчика или добавьте его профиль в настройках."));
-        else
-        {
-            if (!notice.Payer.Contains(client.Name, StringComparison.OrdinalIgnoreCase))
-                warnings.Add(L.F($"В письме банка другой плательщик, не {client.Name}."));
-            if (File.Exists(client.TemplatePath)
-                && !Documents.ReadText(client.TemplatePath).Contains(client.Name, StringComparison.OrdinalIgnoreCase))
-                warnings.Add(L.F($"В шаблоне инвойса не найдено название {client.Name}. Проверьте, тот ли это шаблон."));
-        }
-        if (notice.Commission != 0)
-            warnings.Add(L.F($"Удержана комиссия {notice.Commission.ToString("N2", Ru)}. Сверьте сумму инвойса."));
+        warnings.AddRange(Documents.Warnings(notice, ClientPicker.SelectedItem as Client));
         ShowMessage(string.Join("\n", warnings));
     }
 

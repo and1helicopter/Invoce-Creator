@@ -5,8 +5,6 @@ using System.Windows.Media;
 
 namespace InvoiceCreator;
 
-public record BalancePoint(DateOnly Day, decimal Balance);
-
 /// <summary>График остатка по дням: &lt;local:BalanceChart Points="…" Stroke="…" Fill="…"/&gt;. Под мышью показывает день и сумму.</summary>
 public class BalanceChart : FrameworkElement
 {

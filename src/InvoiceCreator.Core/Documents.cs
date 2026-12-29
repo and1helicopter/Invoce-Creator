@@ -82,6 +82,26 @@ public static class Documents
         return string.Join(" ", doc.GetPages().SelectMany(p => p.GetWords()).Select(w => w.Text));
     }
 
+    /// <summary>Что проверить глазами перед созданием документов.</summary>
+    public static List<string> Warnings(BankNotice notice, Client? client)
+    {
+        List<string> warnings = [];
+        if (notice.InvoiceNumber is null || notice.InvoiceDate is null)
+            warnings.Add(L.T("Банк не указал номер или дату инвойса. Проверьте их вручную."));
+        if (client == null)
+            warnings.Add(L.T("Плательщик не найден среди заказчиков. Выберите заказчика или добавьте его профиль в настройках."));
+        else
+        {
+            if (!notice.Payer.Contains(client.Name, StringComparison.OrdinalIgnoreCase))
+                warnings.Add(L.F($"В письме банка другой плательщик, не {client.Name}."));
+            if (File.Exists(client.TemplatePath) && !ReadText(client.TemplatePath).Contains(client.Name, StringComparison.OrdinalIgnoreCase))
+                warnings.Add(L.F($"В шаблоне инвойса не найдено название {client.Name}. Проверьте, тот ли это шаблон."));
+        }
+        if (notice.Commission != 0)
+            warnings.Add(L.F($"Удержана комиссия {notice.Commission.ToString("N2", CultureInfo.GetCultureInfo("ru-RU"))}. Сверьте сумму инвойса."));
+        return warnings;
+    }
+
     public static void Validate(InvoiceData d, Client c)
     {
         if (string.IsNullOrWhiteSpace(d.Number) || d.Number.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)

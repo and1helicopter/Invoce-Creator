@@ -110,7 +110,7 @@ public record Settings
     /// <summary>Банк, в папках которого лежит файл выписки.</summary>
     public Bank BankAt(string path)
     {
-        bool Inside(string folder) => folder != "" && Path.GetFullPath(path).StartsWith(Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder)) + "\\", StringComparison.OrdinalIgnoreCase);
+        bool Inside(string folder) => folder != "" && Path.GetFullPath(path).StartsWith(Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder)) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
         return Banks.FirstOrDefault(b => Inside(b.PersonalFolder))
             ?? (Clients.Where(c => Inside(c.OutputRoot)).MaxBy(c => c.OutputRoot.Length) is { } client ? BankOf(client) : Banks[0]);
     }
@@ -128,8 +128,8 @@ public record Settings
         if (Banks.DistinctBy(b => b.Name.ToUpperInvariant()).Count() != Banks.Count)
             throw new UserException(L.T("Названия банков не должны повторяться."));
         // Иначе по папке не понять, какого банка выписка.
-        if (Clients.GroupBy(c => c.OutputRoot.TrimEnd('\\'), StringComparer.OrdinalIgnoreCase).Any(g => g.Select(BankOf).Distinct().Count() > 1)
-            || Banks.Select(PersonalFolder).Where(f => f != "").GroupBy(f => f.TrimEnd('\\'), StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1))
+        if (Clients.GroupBy(c => Path.TrimEndingDirectorySeparator(c.OutputRoot), StringComparer.OrdinalIgnoreCase).Any(g => g.Select(BankOf).Distinct().Count() > 1)
+            || Banks.Select(PersonalFolder).Where(f => f != "").GroupBy(f => Path.TrimEndingDirectorySeparator(f), StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1))
             throw new UserException(L.T("У разных банков должны быть разные папки документов и личных выписок."));
         foreach (var c in Clients)
         {

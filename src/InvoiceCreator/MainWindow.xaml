@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:InvoiceCreator"
+        xmlns:core="clr-namespace:InvoiceCreator;assembly=InvoiceCreator.Core"
         Title="Invoice Creator" Width="1120" Height="740" MinWidth="800" MinHeight="600"
         WindowStartupLocation="CenterScreen" Language="ru-RU" FontFamily="Segoe UI" FontSize="15"
         Background="{DynamicResource Bg}" Foreground="{DynamicResource Fg}"
@@ -294,7 +295,7 @@
                 </DockPanel>
             </Border>
         </DataTemplate>
-        <DataTemplate DataType="{x:Type local:DocumentFile}">
+        <DataTemplate DataType="{x:Type core:DocumentFile}">
             <Border>
                 <Button Style="{StaticResource FileButton}" Click="OnOpenDocument" AutomationProperties.Name="{Binding Name}" ToolTip="{local:T 'Посмотреть'}">
                     <DockPanel>
@@ -304,7 +305,7 @@
                 </Button>
             </Border>
         </DataTemplate>
-        <DataTemplate DataType="{x:Type local:MailFile}">
+        <DataTemplate DataType="{x:Type core:MailFile}">
             <Button Style="{StaticResource FileButton}" Click="OnOpenLetterFile" AutomationProperties.Name="{Binding Name}" ToolTip="{local:T 'Посмотреть вложение'}">
                 <DockPanel>
                     <TextBlock Style="{StaticResource Icon}" Text="&#xE723;" Margin="0,0,12,0" />
@@ -312,7 +313,7 @@
                 </DockPanel>
             </Button>
         </DataTemplate>
-        <DataTemplate DataType="{x:Type local:Letter}">
+        <DataTemplate DataType="{x:Type core:Letter}">
             <Border x:Name="Bubble" MaxWidth="480" Margin="0,10,40,0" Padding="14,10" CornerRadius="4,16,16,16" HorizontalAlignment="Left"
                     Background="{DynamicResource Surface}">
                 <StackPanel>
@@ -330,7 +331,7 @@
             </Border>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding CanAttach}" Value="True"><Setter TargetName="Attach" Property="Visibility" Value="Visible" /></DataTrigger>
-                <DataTrigger Binding="{Binding Kind}" Value="{x:Static local:LetterKind.Sent}">
+                <DataTrigger Binding="{Binding Kind}" Value="{x:Static core:LetterKind.Sent}">
                     <Setter TargetName="Bubble" Property="HorizontalAlignment" Value="Right" />
                     <Setter TargetName="Bubble" Property="Margin" Value="40,10,0,0" />
                     <Setter TargetName="Bubble" Property="CornerRadius" Value="16,4,16,16" />
@@ -338,7 +339,7 @@
                 </DataTrigger>
             </DataTemplate.Triggers>
         </DataTemplate>
-        <DataTemplate DataType="{x:Type local:NewLetter}">
+        <DataTemplate DataType="{x:Type core:NewLetter}">
             <StackPanel Margin="0,0,0,34">
                 <TextBox Style="{StaticResource CopySubtitle}" Text="{Binding Title, Mode=OneWay}" />
                 <TextBox Style="{StaticResource CopyMuted}" Margin="0,3,0,14" Text="{Binding Info, Mode=OneWay}" />
@@ -353,7 +354,7 @@
                 <Button Style="{StaticResource Link}" FontSize="12" MinHeight="26" Padding="0" Margin="0,4,0,0" HorizontalAlignment="Left" Click="OnTranslate" Tag="{Binding ElementName=Translation}" ToolTip="{local:T 'Текст письма переводит служба MyMemory. Известные имена, адреса почты и номера ей не отправляются.'}" Content="{local:T 'Перевести'}" />
             </StackPanel>
         </DataTemplate>
-        <DataTemplate DataType="{x:Type local:InflowDetails}">
+        <DataTemplate DataType="{x:Type core:InflowDetails}">
             <StackPanel Margin="0,0,0,34">
                 <TextBox x:Name="Money" Style="{StaticResource CopyTitle}" Margin="0,0,0,4" Text="{Binding Amount, Mode=OneWay}" />
                 <TextBox Style="{StaticResource CopySubtitle}" Text="{Binding Inflow.Title, Mode=OneWay}" />
@@ -418,10 +419,10 @@
                 <DataTrigger Binding="{Binding Reply}" Value="{x:Null}"><Setter TargetName="ReplyPanel" Property="Visibility" Value="Collapsed" /></DataTrigger>
                 <DataTrigger Binding="{Binding Amount}" Value=""><Setter TargetName="Money" Property="Visibility" Value="Collapsed" /></DataTrigger>
                 <DataTrigger Binding="{Binding Inflow.State}" Value=""><Setter TargetName="Chip" Property="Visibility" Value="Collapsed" /></DataTrigger>
-                <DataTrigger Binding="{Binding Inflow.State}" Value="{x:Static local:Archive.Credited}">
+                <DataTrigger Binding="{Binding Inflow.State}" Value="{x:Static core:Archive.Credited}">
                     <Setter TargetName="Chip" Property="Background" Value="{DynamicResource GreenFill}" /><Setter TargetName="ChipText" Property="Foreground" Value="{DynamicResource GreenText}" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding Inflow.State}" Value="{x:Static local:Archive.Sent}">
+                <DataTrigger Binding="{Binding Inflow.State}" Value="{x:Static core:Archive.Sent}">
                     <Setter TargetName="Chip" Property="Background" Value="{DynamicResource Mine}" /><Setter TargetName="ChipText" Property="Foreground" Value="{DynamicResource Accent}" />
                 </DataTrigger>
                 <DataTrigger Binding="{Binding Inflow.NeedsAction}" Value="True"><Setter TargetName="ChipText" Property="Foreground" Value="{DynamicResource Nav}" /></DataTrigger>
@@ -487,17 +488,17 @@
                                         <DataTrigger Binding="{Binding State}" Value=""><Setter TargetName="NodeState" Property="Visibility" Value="Collapsed" /></DataTrigger>
                                         <DataTrigger Binding="{Binding IsLeaf}" Value="True"><Setter TargetName="NodeCircle" Property="Visibility" Value="Visible" /></DataTrigger>
                                         <DataTrigger Binding="{Binding IsLeaf}" Value="False"><Setter TargetName="NodeCaption" Property="FontWeight" Value="SemiBold" /></DataTrigger>
-                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static local:Archive.OthersTitle}"><Setter TargetName="NodeIcon" Property="Text" Value="&#xE715;" /></DataTrigger>
-                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static local:Archive.ToSend}">
+                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static core:Archive.OthersTitle}"><Setter TargetName="NodeIcon" Property="Text" Value="&#xE715;" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static core:Archive.ToSend}">
                                             <Setter TargetName="NodeCircle" Property="Background" Value="#d9480f" /><Setter TargetName="NodeIcon" Property="Text" Value="&#xE715;" />
                                         </DataTrigger>
-                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static local:Archive.Answered}">
+                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static core:Archive.Answered}">
                                             <Setter TargetName="NodeCircle" Property="Background" Value="#d9480f" /><Setter TargetName="NodeIcon" Property="Text" Value="&#xE8BD;" />
                                         </DataTrigger>
-                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static local:Archive.Sent}">
+                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static core:Archive.Sent}">
                                             <Setter TargetName="NodeCircle" Property="Background" Value="#3b57d9" /><Setter TargetName="NodeIcon" Property="Text" Value="&#xE724;" />
                                         </DataTrigger>
-                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static local:Archive.Credited}">
+                                        <DataTrigger Binding="{Binding Status}" Value="{x:Static core:Archive.Credited}">
                                             <Setter TargetName="NodeCircle" Property="Background" Value="#078a63" /><Setter TargetName="NodeIcon" Property="Text" Value="&#xE73E;" />
                                         </DataTrigger>
                                     </HierarchicalDataTemplate.Triggers>
@@ -635,7 +636,7 @@
                         <TextBlock x:Name="NoAccounts" Style="{StaticResource MutedText}" Visibility="Collapsed" Text="{local:T 'Выписок пока нет. Они появятся после проверки почты или загрузки выписки личного счёта.'}" />
                         <StackPanel x:Name="AccountDetails" Visibility="Collapsed">
                             <StackPanel.Resources>
-                                <DataTemplate DataType="{x:Type local:AccountRow}">
+                                <DataTemplate DataType="{x:Type core:AccountRow}">
                                     <DockPanel Margin="0,8">
                                         <Border x:Name="Kind" Style="{StaticResource Circle}" VerticalAlignment="Top" Background="#0b7da3">
                                             <TextBlock x:Name="KindIcon" Style="{StaticResource CircleIcon}" Foreground="White" Text="&#xE72A;" />
@@ -654,19 +655,19 @@
                                     <DataTemplate.Triggers>
                                         <DataTrigger Binding="{Binding Operation.Counterparty}" Value=""><Setter TargetName="Party" Property="Visibility" Value="Collapsed" /></DataTrigger>
                                         <DataTrigger Binding="{Binding IsIncome}" Value="True"><Setter TargetName="Sum" Property="Foreground" Value="{DynamicResource GreenText}" /></DataTrigger>
-                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static local:OperationKind.Income}">
+                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static core:OperationKind.Income}">
                                             <Setter TargetName="Kind" Property="Background" Value="#078a63" /><Setter TargetName="KindIcon" Property="Text" Value="&#xE896;" />
                                         </DataTrigger>
-                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static local:OperationKind.Exchange}">
+                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static core:OperationKind.Exchange}">
                                             <Setter TargetName="Kind" Property="Background" Value="#3b57d9" /><Setter TargetName="KindIcon" Property="Text" Value="&#xE8AB;" />
                                         </DataTrigger>
-                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static local:OperationKind.Tax}">
+                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static core:OperationKind.Tax}">
                                             <Setter TargetName="Kind" Property="Background" Value="#7a5fd6" /><Setter TargetName="KindIcon" Property="Text" Value="&#xE825;" />
                                         </DataTrigger>
-                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static local:OperationKind.Fee}">
+                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static core:OperationKind.Fee}">
                                             <Setter TargetName="Kind" Property="Background" Value="#7a7788" /><Setter TargetName="KindIcon" Property="Text" Value="&#xE8EF;" />
                                         </DataTrigger>
-                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static local:OperationKind.Cash}">
+                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static core:OperationKind.Cash}">
                                             <Setter TargetName="Kind" Property="Background" Value="#d9480f" /><Setter TargetName="KindIcon" Property="Text" Value="&#xE8C7;" />
                                         </DataTrigger>
                                     </DataTemplate.Triggers>
@@ -762,6 +763,9 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Button Style="{StaticResource Primary}" Click="OnSaveSettings" Content="{local:T 'Сохранить'}" />
                         <Button Style="{StaticResource Link}" Margin="12,0,0,0" Click="OnCancelSettings" Content="{local:T 'Отмена'}" />
+                        <Button Margin="24,0,0,0" Click="OnSharePhone" Content="{local:T 'Настройки для телефона'}" />
+                        <TextBlock x:Name="PhoneStatus" Style="{StaticResource MutedText}" Margin="12,0,0,0" MaxWidth="260" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <TextBlock x:Name="VersionText" Style="{StaticResource MutedText}" Margin="12,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
                 <Border DockPanel.Dock="Left" Width="232" Padding="20,22,20,20" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
